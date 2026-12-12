@@ -3,281 +3,453 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verano BIM + IA 2027 · Sorteo de 100 accesos</title>
-<meta name="description" content="Inscríbete al sorteo de 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.">
+<title>Verano BIM + IA 2027</title>
+<meta name="claude:search" content="Formulario interactivo en 3D para inscribirse al sorteo de talleres de construcción, BIM e inteligencia artificial. La persona avanza por pasos mientras una obra en 3D se construye y la cámara visita una maqueta distinta por cada categoría de talleres. Funciona como encuesta de investigación de mercado sobre temas, horarios y hábitos de capacitación.">
+<meta name="description" content="Participa en el sorteo de 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 y cuéntanos qué quieres aprender.">
 <meta property="og:title" content="Verano BIM + IA 2027 · Sorteo de 100 accesos">
-<meta property="og:description" content="Elige los talleres que más te interesan y participa en el sorteo de 100 accesos.">
+<meta property="og:description" content="Recorre la obra, elige tus talleres y participa en el sorteo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#fafafa;--card:#fff;--accent:#f26b1d;--accent-ink:#fff;--soft:#fff4ec;--err:#b3261e}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-  header{background:var(--ink);color:#fff;padding:40px 20px 60px}
-  header .wrap{max-width:760px;margin:0 auto}
-  .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
-  h1{font-size:clamp(28px,6vw,44px);margin:14px 0 12px;line-height:1.1}
-  header p{margin:0 0 10px;color:#ddd;max-width:620px}
-  .gift{margin-top:16px;background:rgba(242,107,29,.15);border:1px solid rgba(242,107,29,.5);border-radius:12px;padding:12px 14px;color:#fff;font-weight:600}
-  main{max-width:760px;margin:-34px auto 40px;padding:0 16px}
-  form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  fieldset{border:0;margin:0 0 26px;padding:0}
-  legend{display:block;font-weight:700;font-size:18px;margin-bottom:4px}
-  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
-  label.q{display:block;font-weight:600;margin-bottom:6px}
-  .hint{font-weight:400;color:var(--muted);font-size:14px}
-  .req{color:var(--accent)}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  @media (max-width:560px){.row{grid-template-columns:1fr}}
-  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfcfcf;border-radius:9px;background:#fff}
-  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-  .field{margin-bottom:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff}
-  .chip:has(input:checked){border-color:var(--accent);background:var(--soft)}
-  .chip input{accent-color:var(--accent);margin:0}
-  .chip small{color:var(--muted)}
-  details.cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
-  details.cat[open]{border-color:#f3c3a3}
-  details.cat summary{cursor:pointer;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;list-style:none}
-  details.cat summary::-webkit-details-marker{display:none}
-  details.cat summary::after{content:"+";color:var(--accent);font-weight:700}
-  details.cat[open] summary::after{content:"–"}
-  .cnt{color:var(--accent);font-weight:700;font-size:14px;margin-left:auto}
-  .items{padding:0 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  @media (max-width:560px){.items{grid-template-columns:1fr}}
-  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:15px}
-  .opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
-  .opt:has(input:disabled){opacity:.45;cursor:not-allowed}
-  .opt input{margin-top:4px;accent-color:var(--accent)}
-  .picked{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
-  .picked b{color:var(--accent)}
-  .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:10px}
-  .consent input{margin-top:4px;accent-color:var(--accent)}
-  .bases{font-size:14px;color:var(--muted);border:1px dashed #d8d8d8;border-radius:10px;padding:4px 14px;margin-bottom:14px}
-  .bases summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 0}
-  .bases ol{padding-left:20px;margin:6px 0 10px}
-  button{width:100%;font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
-  button[disabled]{opacity:.6;cursor:wait}
-  .msg{margin-top:14px;padding:12px 14px;border-radius:9px;display:none}
-  .msg.err{display:block;background:#fdecea;color:var(--err)}
-  .done{display:none;text-align:center;padding:40px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
-  .done h2{margin:0 0 8px}
-  .hp{position:absolute;left:-9999px}
-  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
+:root{color-scheme:light dark;--sky:#191c21;--card:light-dark(#fbfaf7,#20242a);--ink:light-dark(#16181b,#f1efea);--muted:light-dark(#5d6168,#a6abb3);--line:light-dark(#e2ded6,#363b43);--acc:#f26b1d;--acc2:light-dark(#fff1e7,#3a2618);--err:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#brand{position:fixed;left:20px;top:16px;color:#f1efea;font:800 15px/1.1 Archivo,sans-serif;letter-spacing:.02em;z-index:2;pointer-events:none}
+#brand b{color:var(--acc)}
+#where{position:fixed;left:20px;bottom:18px;color:#f1efea;z-index:2;pointer-events:none;max-width:min(46vw,560px)}
+#where .n{color:var(--acc);font:800 14px Archivo,sans-serif}
+#where .t{font:800 clamp(26px,3.4vw,46px)/1.05 Archivo,sans-serif;margin-top:4px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+#panel{position:fixed;z-index:3;right:20px;top:20px;bottom:20px;width:440px;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
+#bar{height:6px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+#body{flex:1;overflow-y:auto;padding:22px 24px 10px}
+#foot{display:flex;gap:10px;padding:14px 24px 18px;border-top:1px solid var(--line);align-items:center}
+#foot .sp{flex:1;color:var(--muted);font-size:13px}
+h1,h2{font-family:Archivo,sans-serif;font-weight:800;line-height:1.05;margin:0 0 10px}
+h1{font-size:clamp(32px,4vw,44px)}h2{font-size:28px}
+.k{color:var(--acc);font:700 14px Archivo,sans-serif;margin-bottom:6px}
+p{margin:0 0 12px}.mu{color:var(--muted);font-size:15px}
+.gift{background:var(--acc);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;margin:14px 0}
+label.q{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
+.req{color:var(--acc)}
+input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#15181c);color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:light-dark(#fff,#15181c);user-select:none}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.chip small{opacity:.75}
+.tl .chip{border-radius:12px;width:100%;justify-content:flex-start;text-align:left}
+.tl .chip::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;border:2px solid currentColor;opacity:.5}
+.tl .chip:has(input:checked)::before{opacity:1;background:#fff;box-shadow:inset 0 0 0 3px var(--acc)}
+.tl{display:grid;gap:8px}
+.rank .chip{width:100%;border-radius:12px;justify-content:space-between}
+.rank .chip b{font:800 15px Archivo,sans-serif;min-width:22px;text-align:right}
+button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
+.pri{background:var(--acc);color:#fff}.pri:disabled{opacity:.6;cursor:wait}
+.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lnk{background:none;color:var(--muted);padding:0 6px;text-decoration:underline}
+.err{color:var(--err);font-size:14px;min-height:1.3em;margin-top:8px}
+.bases{font-size:14px;color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:2px 14px;margin:12px 0}
+.bases summary{cursor:pointer;font-weight:600;color:var(--ink);padding:10px 0}
+.bases ol{padding-left:18px;margin:0 0 10px}
+.cons{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;cursor:pointer}
+.cons input{margin-top:3px;width:18px;height:18px;accent-color:var(--acc);flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cnt{display:inline-block;background:var(--acc2);color:var(--acc);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px;margin-bottom:10px}
+.demo{background:var(--acc2);border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.hp{position:absolute;left:-9999px}
+@media(max-width:900px){
+  #panel{left:0;right:0;bottom:0;top:auto;width:auto;height:58vh;height:58dvh;border-radius:18px 18px 0 0}
+  #where{bottom:auto;top:44px;max-width:80vw}#where .t{font-size:24px}
+  #body{padding:18px 18px 8px}#foot{padding:12px 18px 16px}
+  h1{font-size:30px}h2{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){#bar i{transition:none}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <span class="tag">VERANO BIM + IA 2027</span>
-  <h1>Vacaciones BIM 🏞️ + IA 🤖 2027</h1>
-  <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
-  <p>Una organización necesita orden y dominar sus herramientas digitales. Solo entonces la IA puede transformar sus procesos para siempre. Y para ser parte de ese cambio, los profesionales también tenemos que transformarnos.</p>
-  <div class="gift">🎁 Sorteamos 100 accesos a los talleres presenciales y virtuales del verano 2027. Para participar, solo completa tus datos aquí abajo.</div>
-</div></header>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div id="brand">VERANO <b>BIM + IA</b> 2027<br><span style="font:500 12px Inter;opacity:.7">Escuela de Construcción Digital</span></div>
+<div id="where"><div class="n" id="wn"></div><div class="t" id="wt"></div></div>
 
-<main>
-<form id="f" novalidate>
-  <fieldset>
-    <legend>1. Tus datos</legend>
-    <p class="sub">Los usaremos para avisarte si ganas.</p>
-    <div class="field"><label class="q" for="nombre">Nombres y apellidos <span class="req">*</span></label>
-      <input id="nombre" type="text" required maxlength="120" autocomplete="name"></div>
-    <div class="row">
-      <div class="field"><label class="q" for="correo">Correo <span class="req">*</span></label>
-        <input id="correo" type="email" required maxlength="160" autocomplete="email"></div>
-      <div class="field"><label class="q" for="whatsapp">WhatsApp <span class="req">*</span> <span class="hint">(con código de país)</span></label>
-        <input id="whatsapp" type="tel" required maxlength="30" placeholder="+51 999 999 999" autocomplete="tel"></div>
-    </div>
-    <div class="row">
-      <div class="field"><label class="q" for="perfil">Profesión u ocupación</label>
-        <select id="perfil">
-          <option value="">Selecciona…</option>
-          <option>Arquitecto/a</option><option>Ingeniero/a civil</option><option>Ingeniero/a estructural</option><option>Ingeniero/a sanitario</option><option>Ingeniero/a mecánico-eléctrico</option><option>Técnico/a o dibujante</option><option>Estudiante</option><option>Gerente o jefe de proyectos</option><option>Otro</option>
-        </select></div>
-      <div class="field"><label class="q" for="nivel_bim">Tu nivel en BIM</label>
-        <select id="nivel_bim">
-          <option value="">Selecciona…</option>
-          <option>Ninguno, recién empiezo</option><option>Básico</option><option>Intermedio</option><option>Avanzado</option>
-        </select></div>
-    </div>
-    <div class="field" id="perfil_otro_wrap" hidden><label class="q" for="perfil_otro">¿Cuál?</label>
-      <input id="perfil_otro" type="text" maxlength="120"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>2. ¿Dónde estás?</legend>
-    <p class="sub">Nos ayuda a decidir dónde hacer los talleres presenciales.</p>
-    <div class="row">
-      <div class="field"><label class="q" for="pais">País <span class="req">*</span></label>
-        <select id="pais" required>
-          <option value="">Selecciona…</option>
-          <option>Perú</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Estados Unidos</option><option>Otro</option>
-        </select></div>
-      <div class="field" id="region_wrap"><label class="q" for="region" id="region_lbl">Región / estado</label>
-        <select id="region_pe" hidden>
-          <option value="">Selecciona…</option>
-          <option>Lima Metropolitana</option><option>Lima Provincias</option><option>Callao</option><option>Amazonas</option><option>Áncash</option><option>Apurímac</option><option>Arequipa</option><option>Ayacucho</option><option>Cajamarca</option><option>Cusco</option><option>Huancavelica</option><option>Huánuco</option><option>Ica</option><option>Junín</option><option>La Libertad</option><option>Lambayeque</option><option>Loreto</option><option>Madre de Dios</option><option>Moquegua</option><option>Pasco</option><option>Piura</option><option>Puno</option><option>San Martín</option><option>Tacna</option><option>Tumbes</option><option>Ucayali</option>
-        </select>
-        <input id="region" type="text" maxlength="80"></div>
-    </div>
-    <div class="field"><label class="q" for="ciudad">Ciudad o distrito</label>
-      <input id="ciudad" type="text" maxlength="80"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>3. Tus horarios</legend>
-    <p class="sub">Cada taller dura 4 horas, con un descanso de 15 minutos al medio. Marca todo lo que te acomode (hora de Perú).</p>
-    <div class="field"><label class="q">Modalidad que prefieres <span class="req">*</span></label>
-      <div class="chips" id="modalidad">
-        <label class="chip"><input type="radio" name="modalidad" value="Presencial"> Presencial</label>
-        <label class="chip"><input type="radio" name="modalidad" value="Virtual en vivo"> Virtual en vivo</label>
-        <label class="chip"><input type="radio" name="modalidad" value="Cualquiera"> Cualquiera de las dos</label>
-      </div></div>
-    <div class="field"><label class="q">Días <span class="req">*</span></label>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="dias" value="Lunes a viernes"> Lunes a viernes</label>
-        <label class="chip"><input type="checkbox" name="dias" value="Sábados"> Sábados</label>
-        <label class="chip"><input type="checkbox" name="dias" value="Domingos"> Domingos</label>
-      </div></div>
-    <div class="field"><label class="q">Turno <span class="req">*</span></label>
-      <div class="chips">
-        <label class="chip"><input type="checkbox" name="turnos" value="Mañana"> Mañana <small>8:30 a 12:45</small></label>
-        <label class="chip"><input type="checkbox" name="turnos" value="Tarde"> Tarde <small>14:00 a 18:15</small></label>
-        <label class="chip"><input type="checkbox" name="turnos" value="Noche"> Noche <small>18:30 a 22:45</small></label>
-      </div></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>4. Elige tus talleres <span class="req">*</span></legend>
-    <p class="sub">Abre las categorías que te interesen y marca hasta <b id="maxn"></b> talleres. Escoger pocos nos ayuda a saber qué es lo que más quieres.</p>
-    <div class="picked"><span>Elegidos: <b id="pk">0</b> de <span id="pkmax"></span></span><span id="pklist" style="text-align:right;color:#ccc;font-size:13px"></span></div>
-    <div id="cats"></div>
-    <div class="field" style="margin-top:12px"><label class="q" for="servicios_otro">¿Algún taller que no esté en la lista? <span class="hint">(opcional)</span></label>
-      <input id="servicios_otro" type="text" maxlength="300"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>5. Último paso</legend>
-    <div class="field"><label class="q" for="como_se_entero">¿Cómo te enteraste?</label>
-      <select id="como_se_entero">
-        <option value="">Selecciona…</option>
-        <option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>Recomendación</option><option>Ya soy alumno/a</option><option>Otro</option>
-      </select></div>
-
-    <details class="bases"><summary>Ver bases del sorteo</summary>
-      <ol>
-        <li>Se sortean 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
-        <li>Participa una vez por persona. Si te inscribes dos veces con el mismo correo, solo cuenta la primera inscripción.</li>
-        <li>Inscripciones hasta el <b>[fecha de cierre]</b>. El sorteo se realiza el <b>[fecha del sorteo]</b> y los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
-        <li>El acceso es personal e intransferible y no se puede canjear por dinero.</li>
-        <li>Los talleres presenciales se realizan en <b>[sede]</b>. Los gastos de traslado corren por cuenta de cada participante.</li>
-        <li>Si un ganador no responde en <b>[N]</b> días, su acceso pasa a la siguiente persona sorteada.</li>
-      </ol>
-    </details>
-
-    <input class="hp" type="text" id="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <label class="consent"><input type="checkbox" id="acepta_bases">
-      <span>Acepto las bases del sorteo. <span class="req">*</span></span></label>
-    <label class="consent"><input type="checkbox" id="acepta_datos">
-      <span>Autorizo a la Escuela de Construcción Digital a usar mis datos para gestionar el sorteo y contactarme sobre el Verano BIM + IA 2027, según la Ley N.° 29733 de Protección de Datos Personales. <span class="req">*</span></span></label>
-    <label class="consent"><input type="checkbox" id="acepta_novedades">
-      <span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>
-  </fieldset>
-
-  <button id="btn" type="submit">Quiero participar</button>
-  <div id="msg" class="msg" role="alert"></div>
+<form id="panel" novalidate>
+  <div id="bar"><i></i></div>
+  <div id="body"></div>
+  <div id="foot">
+    <button type="button" class="sec" id="back">Atrás</button>
+    <span class="sp" id="stepn"></span>
+    <button type="submit" class="pri" id="next">Empezar</button>
+  </div>
+  <input class="hp" type="text" id="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
 </form>
 
-<div id="done" class="done">
-  <h2>¡Ya estás participando! 🎉</h2>
-  <p>Gracias por contarnos qué talleres te interesan. Te avisaremos por correo o WhatsApp si resultas ganador/a.</p>
-</div>
-</main>
-<footer>Escuela de Construcción Digital · Comunidad ECD</footer>
-
-<script src="/talleres.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="talleres.js"></script>
 <script>
+{
 const SUPABASE_URL = "https://cbmogqpecpifpcgaqass.supabase.co";
-const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // clave pública: solo permite INSERT en esta tabla
-const TABLE = "verano_bim_2027_inscripciones";
-const MAX = window.MAX_TALLERES;
+const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // pública: solo permite INSERT
+const LIVE = /(^|\.)comunidadecd\.com$|\.vercel\.app$/.test(location.hostname);
+const CATS = window.TALLERES;
+const DESC = [
+  "Asistentes, agentes y aplicaciones que trabajan contigo en la oficina y en la obra.",
+  "Modela, coordina, metra y documenta tus proyectos BIM con ayuda de la IA.",
+  "Planifica, controla y valoriza la obra con datos en tiempo real.",
+  "Alcance, cronograma, costos y riesgos del proyecto, potenciados con IA.",
+  "Contratos NEC4, colaborativos y la gestión del día a día contractual.",
+  "ISO 19650, BEP, EIR, CDE y todo lo que hace funcionar un proyecto BIM.",
+  "Diseño, cálculo e ingeniería de valor asistidos por inteligencia artificial.",
+  "Las habilidades que hacen crecer a las personas que construyen.",
+  "Lleva BIM, PMO e IA a toda tu organización.",
+  "Drones, nubes de puntos, gemelos digitales y lo que viene."
+];
 const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const S = {}; // respuestas
+const chips = (name, opts, multi, sel) => `<div class="chips">${opts.map(o => { const [v, s] = Array.isArray(o) ? o : [o]; const on = multi ? (S[name]||[]).includes(v) : S[name] === v;
+  return `<label class="chip"><input type="${multi?"checkbox":"radio"}" name="${name}" value="${esc(v)}"${on?" checked":""}>${esc(v)}${s?` <small>${esc(s)}</small>`:""}</label>`; }).join("")}</div>`;
+const field = (id, label, type, req, extra="") => `<label class="q" for="${id}">${label}${req?' <span class="req">*</span>':""}</label><input id="${id}" type="${type}" value="${esc(S[id]||"")}" ${extra}>`;
+const PAISES = ["Perú","Argentina","Bolivia","Chile","Colombia","Costa Rica","Ecuador","El Salvador","España","Guatemala","Honduras","México","Nicaragua","Panamá","Paraguay","Puerto Rico","República Dominicana","Uruguay","Venezuela","Estados Unidos","Otro"];
+const DEPS = ["Lima Metropolitana","Lima Provincias","Callao","Amazonas","Áncash","Apurímac","Arequipa","Ayacucho","Cajamarca","Cusco","Huancavelica","Huánuco","Ica","Junín","La Libertad","Lambayeque","Loreto","Madre de Dios","Moquegua","Pasco","Piura","Puno","San Martín","Tacna","Tumbes","Ucayali"];
+const sel = (id, opts) => `<select id="${id}"><option value="">Selecciona…</option>${opts.map(o=>`<option${S[id]===o?" selected":""}>${esc(o)}</option>`).join("")}</select>`;
+const picked = () => CATS.flatMap((c,i) => (S["cat"+i]||[]));
 
-// Talleres por categoría
-$("maxn").textContent = MAX; $("pkmax").textContent = MAX;
-$("cats").innerHTML = TALLERES.map((c, i) => `
-  <details class="cat"><summary><span>${i+1}. ${esc(c.cat)} <span class="hint">· ${c.items.length} talleres</span></span><span class="cnt" data-cat="${i}"></span></summary>
-    <div class="items">${c.items.map(t => `<label class="opt"><input type="checkbox" name="taller" data-cat="${i}" value="${esc(t)}"> ${esc(t)}</label>`).join("")}</div>
-  </details>`).join("");
-const boxes = [...document.querySelectorAll('input[name=taller]')];
-function syncPicked(){
-  const sel = boxes.filter(b => b.checked);
-  $("pk").textContent = sel.length;
-  $("pklist").textContent = sel.length ? sel.map(b => b.value).join(" · ") : "";
-  boxes.forEach(b => { b.disabled = !b.checked && sel.length >= MAX; });
-  document.querySelectorAll(".cnt").forEach(el => {
-    const n = sel.filter(b => b.dataset.cat === el.dataset.cat).length; el.textContent = n ? `${n} ✓` : "";
+// ---------- Pasos ----------
+const STEPS = [
+  { scene:"site", where:["", "Vacaciones BIM + IA 2027"], html:() => `
+    <div class="k">Sorteo · 100 accesos</div>
+    <h1>Construye tu verano con BIM e IA</h1>
+    <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
+    <p class="mu">Una organización necesita orden y dominar sus herramientas digitales. Solo entonces la IA puede transformar sus procesos para siempre. Y para ser parte de ese cambio, los profesionales también tenemos que transformarnos.</p>
+    <div class="gift">Sorteamos 100 accesos a los talleres presenciales y virtuales del verano 2027.</div>
+    <p class="mu">Recorre la obra, cuéntanos qué quieres aprender y participa. Toma unos 3 minutos.</p>`, next:"Empezar" },
+  { scene:"site", where:["Paso 1", "Tus datos"], html:() => `
+    <h2>¿A quién le avisamos si gana?</h2>
+    ${field("nombre","Nombres y apellidos","text",1,'maxlength="120" autocomplete="name"')}
+    ${field("correo","Correo","email",1,'maxlength="160" autocomplete="email"')}
+    ${field("whatsapp","WhatsApp (con código de país)","tel",1,'maxlength="30" placeholder="+51 999 999 999" autocomplete="tel"')}
+    <div class="row"><div><label class="q" for="pais">País <span class="req">*</span></label>${sel("pais",PAISES)}</div>
+    <div id="regw"></div></div>
+    ${field("ciudad","Ciudad o distrito","text",0,'maxlength="80"')}`,
+    mount(){ const r = () => { const pe = $("pais").value === "Perú"; S.pais = $("pais").value;
+      $("regw").innerHTML = pe ? `<label class="q" for="region">Departamento</label>${sel("region",DEPS)}` : `<label class="q" for="region">Región / estado</label><input id="region" type="text" maxlength="80" value="${esc(S.region||"")}">`; };
+      $("pais").onchange = () => { S.region = ""; r(); }; r(); },
+    check(){ if (!S.nombre || S.nombre.length < 2) return "Escribe tus nombres y apellidos.";
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.correo||"")) return "Revisa tu correo.";
+      if ((S.whatsapp||"").replace(/\D/g,"").length < 7) return "Escribe tu número de WhatsApp.";
+      if (!S.pais) return "Indica tu país."; } },
+  { scene:"site", where:["Paso 2", "Tu perfil"], html:() => `
+    <h2>¿Cómo es tu día a día?</h2>
+    <label class="q">Rango de edad <span class="req">*</span></label>${chips("edad",["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"])}
+    <label class="q">Profesión</label>${chips("perfil",["Arquitecto/a","Ingeniero/a civil","Ingeniero/a de instalaciones","Técnico/a o dibujante","Estudiante","Otro"])}
+    <label class="q">¿Dónde trabajas?</label>${chips("situacion",["Constructora","Consultora o proyectista","Sector público","Independiente","Estudio o docencia","Buscando empleo"])}
+    <label class="q">Años de experiencia</label>${chips("experiencia",["Menos de 2","2 a 5","6 a 10","Más de 10"])}
+    <label class="q">Tu nivel en BIM</label>${chips("nivel_bim",["Ninguno","Básico","Intermedio","Avanzado"])}
+    <label class="q">¿Cuánto usas la IA en tu trabajo?</label>${chips("uso_ia",["Nunca","A veces","Todos los días"])}`,
+    check(){ if (!S.edad) return "Indica tu rango de edad."; } },
+  { scene:"site", where:["Paso 3", "Cómo te capacitas"], html:() => `
+    <h2>Tus herramientas y tu inversión</h2>
+    <label class="q">¿Qué programas usas?</label>${chips("software",["Revit","AutoCAD","Civil 3D","Navisworks","ACC / BIM 360","Dynamo","MS Project","Primavera P6","Power BI","Excel","ChatGPT","Claude","Otro"],1)}
+    <label class="q">¿Quién paga normalmente tu capacitación?</label>${chips("quien_paga",["Yo","Mi empresa","Entre los dos"])}
+    <label class="q">¿Cuánto invertirías en un taller de 4 horas?</label>${chips("presupuesto",[["Hasta S/ 50","US$ 15"],["S/ 50 a 100","US$ 15–30"],["S/ 100 a 200","US$ 30–55"],["Más de S/ 200","US$ 55+"],["Solo si es gratis"]])}
+    <label class="q">¿Te interesa capacitar a tu equipo o empresa?</label>${chips("interes_corporativo",["Sí","Tal vez","No"])}
+    <div id="empw"></div>`,
+    mount(){ const r = () => { $("empw").innerHTML = ["Sí","Tal vez"].includes(S.interes_corporativo) ? field("empresa","Nombre de tu empresa","text",0,'maxlength="120" autocomplete="organization"') : ""; };
+      document.querySelectorAll("input[name=interes_corporativo]").forEach(x => x.addEventListener("change", () => { S.interes_corporativo = x.value; r(); })); r(); } },
+  { scene:"site", where:["Paso 4", "Tus horarios"], html:() => `
+    <h2>¿Cuándo puedes?</h2>
+    <p class="mu">Cada taller dura 4 horas, con 15 minutos de descanso al medio. Hora de Perú.</p>
+    <label class="q">Modalidad <span class="req">*</span></label>${chips("modalidad",["Presencial","Virtual en vivo","Cualquiera"])}
+    <label class="q">Días <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
+    <label class="q">Turno <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
+    check(){ if (!S.modalidad) return "Elige una modalidad."; if (!(S.dias||[]).length) return "Marca al menos un día."; if (!(S.turnos||[]).length) return "Marca al menos un turno."; } },
+  ...CATS.map((c, i) => ({ scene:i, where:[`Categoría ${i+1} de ${CATS.length}`, c.cat], html:() => `
+    <div class="k">Categoría ${i+1} de ${CATS.length}</div>
+    <h2>${esc(c.cat)}</h2>
+    <p class="mu">${esc(DESC[i])} Marca todo lo que te interese, o sigue si no es lo tuyo.</p>
+    <span class="cnt" id="cc">${picked().length} elegidos en total</span>
+    <div class="tl">${c.items.map(t => `<label class="chip"><input type="checkbox" name="cat${i}" value="${esc(t)}"${(S["cat"+i]||[]).includes(t)?" checked":""}>${esc(t)}</label>`).join("")}</div>`,
+    mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " elegidos en total"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
+    nextLabel: () => (S["cat"+i]||[]).length ? "Siguiente" : "No me interesa, siguiente" })),
+  { scene:"site", where:["Paso 5", "Tu top 3"], skip:() => picked().length <= 1, html:() => `
+    <h2>¿Cuáles son tus 3 favoritos?</h2>
+    <p class="mu">Elegiste ${picked().length} talleres. Toca en orden los 3 que más quieres.</p>
+    <div class="rank tl">${picked().map(t => { const k = (S.top3||[]).indexOf(t); return `<label class="chip"><input type="checkbox" name="rk" value="${esc(t)}"${k>=0?" checked":""}>${esc(t)}<b>${k>=0?k+1:""}</b></label>`; }).join("")}</div>`,
+    mount(){ document.querySelectorAll("input[name=rk]").forEach(x => x.addEventListener("change", () => {
+      let t = S.top3 || []; t = x.checked ? [...t, x.value] : t.filter(v => v !== x.value);
+      if (t.length > 3) { x.checked = false; t = t.slice(0,3); }
+      S.top3 = t; document.querySelectorAll("input[name=rk]").forEach(y => { const k = t.indexOf(y.value); y.checked = k >= 0; y.parentElement.querySelector("b").textContent = k >= 0 ? k+1 : ""; }); })); },
+    read(){} },
+  { scene:"tower", where:["Paso 6", "Propón tu taller"], html:() => `
+    <h2>¿Qué taller falta?</h2>
+    <p class="mu">Si hay un tema que quieres aprender, o que sabes enseñar, cuéntanos. Las mejores ideas entran a la programación.</p>
+    ${field("propuesta_titulo","Nombre del taller","text",0,'maxlength="150" placeholder="Ej.: Control de obra con Power BI e IA"')}
+    <label class="q" for="propuesta_detalle">¿Qué te gustaría aprender en él?</label><textarea id="propuesta_detalle" maxlength="800">${esc(S.propuesta_detalle||"")}</textarea>
+    <label class="q">¿Te gustaría dictarlo tú?</label>${chips("propuesta_dicta",["Sí, puedo dictarlo","Solo quiero tomarlo"])}
+    <label class="q">¿Cómo te enteraste del sorteo?</label>${chips("como_se_entero",["Facebook","Instagram","LinkedIn","TikTok","YouTube","WhatsApp","Recomendación","Ya soy alumno/a"])}` },
+  { scene:"tower", where:["Último paso", "Participa"], html:() => `
+    <h2>¡Ya casi!</h2>
+    <p class="mu">${picked().length ? `Elegiste ${picked().length} taller${picked().length>1?"es":""}.` : "No elegiste talleres, pero tu propuesta también cuenta."} Revisa las bases y envía tu participación.</p>
+    <details class="bases"><summary>Ver bases del sorteo</summary><ol>
+      <li>Se sortean 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
+      <li>Una participación por persona. Si te inscribes dos veces con el mismo correo, solo cuenta la primera.</li>
+      <li>Inscripciones hasta el [fecha de cierre]. El sorteo es el [fecha del sorteo]; los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
+      <li>El acceso es personal e intransferible y no se canjea por dinero.</li>
+      <li>Los talleres presenciales son en [sede]. El traslado corre por cuenta de cada participante.</li>
+      <li>Si un ganador no responde en [N] días, el acceso pasa a la siguiente persona sorteada.</li></ol></details>
+    <label class="cons"><input type="checkbox" id="acepta_bases"${S.acepta_bases?" checked":""}><span>Acepto las bases del sorteo. <span class="req">*</span></span></label>
+    <label class="cons"><input type="checkbox" id="acepta_datos"${S.acepta_datos?" checked":""}><span>Autorizo a la Escuela de Construcción Digital a usar mis datos para gestionar el sorteo y contactarme sobre el Verano BIM + IA 2027, según la Ley N.° 29733 de Protección de Datos Personales. <span class="req">*</span></span></label>
+    <label class="cons"><input type="checkbox" id="acepta_novedades"${S.acepta_novedades?" checked":""}><span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>`,
+    check(){ if (!picked().length && !S.propuesta_titulo) return "Elige al menos un taller o propón uno.";
+      if (!S.acepta_bases) return "Para participar debes aceptar las bases."; if (!S.acepta_datos) return "Necesitamos tu autorización para usar tus datos."; },
+    next:"Enviar mi participación", submit:true },
+  { scene:"done", where:["", "¡Gracias!"], html:() => `
+    <div class="k">Participación registrada</div>
+    <h1>¡Ya estás en el sorteo!</h1>
+    <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. Te avisaremos por correo o WhatsApp si resultas ganador/a.</p>
+    ${LIVE ? "" : '<div class="demo">Vista previa: en esta página no se envían datos. En verano.comunidadecd.com la participación se guarda de verdad.</div>'}
+    <p class="mu">Comparte el sorteo con tu equipo: verano.comunidadecd.com</p>`, final:true }
+];
+
+// Lee los campos visibles al estado
+function read(){
+  $("body").querySelectorAll("input,select,textarea").forEach(el => {
+    if (!el.id && !el.name) return;
+    if (el.type === "checkbox" && el.name) S[el.name] = [...$("body").querySelectorAll(`input[name="${el.name}"]:checked`)].map(x => x.value);
+    else if (el.type === "radio") { if (el.checked) S[el.name] = el.value; }
+    else if (el.type === "checkbox") S[el.id] = el.checked;
+    else S[el.id] = el.value.trim();
   });
+  delete S.rk;
 }
-boxes.forEach(b => b.addEventListener("change", syncPicked));
 
-// Perfil "Otro"
-$("perfil").addEventListener("change", () => { $("perfil_otro_wrap").hidden = $("perfil").value !== "Otro"; });
-// Región: lista de departamentos para Perú
-function syncPais(){
-  const pe = $("pais").value === "Perú";
-  $("region_pe").hidden = !pe; $("region").hidden = pe;
-  $("region_lbl").textContent = pe ? "Departamento" : "Región / estado";
-  $("region_lbl").htmlFor = pe ? "region_pe" : "region";
+let cur = 0;
+function show(i, dir = 1){
+  while (STEPS[i]?.skip?.()) i += dir;
+  cur = i; const st = STEPS[i];
+  $("body").innerHTML = st.html() + '<div class="err" id="err" role="alert"></div>';
+  $("body").scrollTop = 0;
+  st.mount?.();
+  $("wn").textContent = st.where[0]; $("wt").textContent = st.where[1];
+  $("bar").firstElementChild.style.width = (i / (STEPS.length - 1) * 100) + "%";
+  $("back").style.visibility = i > 0 && !st.final ? "visible" : "hidden";
+  $("next").style.display = st.final ? "none" : "";
+  $("next").textContent = st.nextLabel?.() || st.next || "Siguiente";
+  $("stepn").textContent = i > 0 && !st.final ? `${i} de ${STEPS.length - 2}` : "";
+  if (st.nextLabel) $("body").addEventListener("change", () => { $("next").textContent = st.nextLabel(); });
+  go(st.scene, i);
+  const f = $("body").querySelector("input:not([type=checkbox]):not([type=radio]),select");
+  if (f && matchMedia("(min-width:901px)").matches) f.focus({preventScroll:true});
 }
-$("pais").addEventListener("change", syncPais); syncPais();
+$("back").onclick = () => { read(); show(cur - 1, -1); };
+$("panel").addEventListener("submit", async e => {
+  e.preventDefault(); read();
+  const st = STEPS[cur], m = st.check?.();
+  if (m) { $("err").textContent = m; return; }
+  if (st.submit) { if (!(await send())) return; }
+  show(cur + 1, 1);
+});
 
-function err(t){ $("msg").textContent = t; $("msg").className = "msg err"; }
-const v = id => { const x = $(id).value.trim(); return x === "" ? null : x; };
-const checked = name => [...document.querySelectorAll(`input[name=${name}]:checked`)].map(c => c.value);
-
-$("f").addEventListener("submit", async (e) => {
-  e.preventDefault(); $("msg").className = "msg";
-  if ($("empresa_web").value) return;
-  const talleres = checked("taller"), dias = checked("dias"), turnos = checked("turnos"), modalidad = checked("modalidad")[0] || null;
-  const region = $("pais").value === "Perú" ? v("region_pe") : v("region");
-  if (!v("nombre") || v("nombre").length < 2) return err("Escribe tus nombres y apellidos.");
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("correo") || "")) return err("Revisa tu correo.");
-  if (!v("whatsapp") || v("whatsapp").replace(/\D/g,"").length < 7) return err("Escribe tu número de WhatsApp.");
-  if (!v("pais")) return err("Indica tu país.");
-  if (!modalidad) return err("Elige la modalidad que prefieres.");
-  if (!dias.length || !turnos.length) return err("Marca al menos un día y un turno.");
-  if (!talleres.length && !v("servicios_otro")) return err("Elige al menos un taller.");
-  if (!$("acepta_bases").checked) return err("Para participar debes aceptar las bases del sorteo.");
-  if (!$("acepta_datos").checked) return err("Necesitamos tu autorización para usar tus datos.");
-
+async function send(){
+  if ($("empresa_web").value) return true;
   const params = new URLSearchParams(location.search);
   const origen = ["utm_source","utm_medium","utm_campaign"].map(k => params.get(k)).filter(Boolean).join(" / ") || null;
+  const n = v => v ? v : null;
   const body = {
-    nombre: v("nombre"), correo: v("correo").toLowerCase(), whatsapp: v("whatsapp"),
-    pais: v("pais"), region, ciudad: v("ciudad"),
-    perfil: v("perfil"), perfil_otro: $("perfil").value === "Otro" ? v("perfil_otro") : null, nivel_bim: v("nivel_bim"),
-    modalidad, dias, turnos, servicios: talleres, servicios_otro: v("servicios_otro"),
-    como_se_entero: v("como_se_entero"),
-    acepta_bases: true, acepta_datos: true, acepta_novedades: $("acepta_novedades").checked,
-    origen: origen ? origen.slice(0,200) : null
+    nombre:S.nombre, correo:S.correo.toLowerCase(), whatsapp:S.whatsapp, pais:S.pais, region:n(S.region), ciudad:n(S.ciudad),
+    edad:n(S.edad), perfil:n(S.perfil), situacion:n(S.situacion), experiencia:n(S.experiencia), nivel_bim:n(S.nivel_bim), uso_ia:n(S.uso_ia),
+    software:S.software||[], quien_paga:n(S.quien_paga), presupuesto:n(S.presupuesto), interes_corporativo:n(S.interes_corporativo),
+    empresa:["Sí","Tal vez"].includes(S.interes_corporativo) ? n(S.empresa) : null,
+    modalidad:S.modalidad, dias:S.dias, turnos:S.turnos, servicios:picked(), top3:S.top3||[],
+    propuesta_titulo:n(S.propuesta_titulo), propuesta_detalle:n(S.propuesta_detalle), propuesta_dicta:n(S.propuesta_dicta),
+    servicios_otro:n(S.propuesta_titulo), como_se_entero:n(S.como_se_entero),
+    acepta_bases:true, acepta_datos:true, acepta_novedades:!!S.acepta_novedades, origen:origen ? origen.slice(0,200) : null
   };
-
-  $("btn").disabled = true; $("btn").textContent = "Enviando…";
+  if (!LIVE) { console.log("Vista previa, no se envía:", body); return true; }
+  const b = $("next"); b.disabled = true; b.textContent = "Enviando…";
   try {
-    const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
-      method: "POST",
-      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
-      body: JSON.stringify(body)
-    });
-    if (r.status === 409) return err("Ya hay una inscripción con este correo. ¡Ya estás participando!");
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/verano_bim_2027_inscripciones`, { method:"POST",
+      headers:{ apikey:SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify(body) });
+    if (r.status === 409) { $("err").textContent = "Ya hay una participación con este correo. ¡Ya estás en el sorteo!"; return false; }
     if (!r.ok) throw new Error(await r.text());
-    $("f").style.display = "none"; $("done").style.display = "block";
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  } catch (x) {
-    console.error(x); err("No pudimos enviar tu inscripción. Inténtalo de nuevo en un momento.");
-  } finally { $("btn").disabled = false; $("btn").textContent = "Quiero participar"; }
-});
+    return true;
+  } catch (x) { console.error(x); $("err").textContent = "No pudimos enviar tu participación. Inténtalo de nuevo en un momento."; return false; }
+  finally { b.disabled = false; b.textContent = STEPS[cur].next || "Siguiente"; }
+}
+
+// ---------- Escena 3D ----------
+const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+let go = () => {};
+if (window.THREE) {
+  const T = THREE, cv = $("scene");
+  const R = new T.WebGLRenderer({ canvas:cv, antialias:true });
+  R.setPixelRatio(Math.min(devicePixelRatio, 2));
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  const sc = new T.Scene(); sc.background = new T.Color(0x191c21); sc.fog = new T.Fog(0x191c21, 60, 140);
+  const cam = new T.PerspectiveCamera(42, 1, .1, 400);
+  sc.add(new T.HemisphereLight(0xdfe8ff, 0x2a2018, .75));
+  const sun = new T.DirectionalLight(0xffe2c4, 1.05); sun.position.set(30, 50, 20); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left:-70, right:70, top:70, bottom:-70, far:160 }); sc.add(sun);
+
+  const M = c => new T.MeshStandardMaterial({ color:c, roughness:.75, metalness:.05, flatShading:true });
+  const mats = { con:M(0xb9b4aa), dark:M(0x3a3f47), acc:M(0xf26b1d), yel:M(0xf2b51d), wht:M(0xf1efea), cyan:M(0x3fc1d9), red:M(0xd9453f), blue:M(0x3f7ad9), grn:M(0x5aa469), skin:M(0xd9a27a),
+    glass:new T.MeshStandardMaterial({ color:0x8fd3e8, transparent:true, opacity:.28, roughness:.1 }), line:new T.LineBasicMaterial({ color:0xf26b1d, transparent:true, opacity:.7 }) };
+  const mesh = (g, m, x=0, y=0, z=0, p) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; (p||sc).add(o); return o; };
+  const box = (w, h, d, m, x, y, z, p) => mesh(new T.BoxGeometry(w, h, d), m, x, y + h/2, z, p);
+  const cyl = (r1, r2, h, m, x, y, z, p, s=10) => mesh(new T.CylinderGeometry(r1, r2, h, s), m, x, y + h/2, z, p);
+
+  // Suelo
+  const g0 = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color:0x24282e, roughness:1 }));
+  g0.rotation.x = -Math.PI/2; g0.receiveShadow = true; sc.add(g0);
+  const grid = new T.GridHelper(200, 100, 0x4a3426, 0x2e3238); grid.position.y = .01; sc.add(grid);
+
+  // Torre central que crece con el avance
+  const tower = new T.Group(); sc.add(tower);
+  const FL = 14, floors = [];
+  for (let f = 0; f < FL; f++) {
+    const g = new T.Group(); g.position.y = f * 2.2; tower.add(g);
+    box(9, .35, 9, mats.con, 0, 0, 0, g);
+    for (const [x, z] of [[-4,-4],[4,-4],[-4,4],[4,4],[0,-4],[0,4],[-4,0],[4,0]]) box(.5, 1.85, .5, mats.con, x, .35, z, g);
+    if (f % 2) box(8.6, 1.8, .08, mats.glass, 0, .38, 4.3, g);
+    g.visible = false; g.scale.y = .01; floors.push(g);
+  }
+  // Grúa torre central
+  const crane = new T.Group(); crane.position.set(-8, 0, -6); sc.add(crane);
+  box(1, 34, 1, mats.yel, 0, 0, 0, crane);
+  const jib = new T.Group(); jib.position.y = 34; crane.add(jib);
+  box(22, .8, .8, mats.yel, 7, 0, 0, jib); box(6, .8, .8, mats.yel, -6, 0, 0, jib); box(2.5, 2, 1.6, mats.dark, -7.5, -2, 0, jib);
+  box(1.6, 1.6, 1.6, mats.acc, 0, .8, 0, jib);
+  const hook = box(.08, 12, .08, mats.dark, 14, -12, 0, jib); box(1.4, .8, 1.4, mats.acc, 14, -12.8, 0, jib);
+  // Conos
+  for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; cyl(0, .4, 1, mats.acc, Math.cos(a)*9, 0, Math.sin(a)*9 + 2); }
+
+  // Maquetas por categoría en un anillo
+  const RING = 40, spots = [], anim = [];
+  CATS.forEach((c, i) => {
+    const a = i / CATS.length * Math.PI * 2 - Math.PI/2, g = new T.Group();
+    g.position.set(Math.cos(a) * RING, 0, Math.sin(a) * RING); g.rotation.y = -a + Math.PI/2; sc.add(g);
+    box(14, .4, 14, mats.dark, 0, 0, 0, g); spots.push({ g, a });
+    [VIG0, VIG1, VIG2, VIG3, VIG4, VIG5, VIG6, VIG7, VIG8, VIG9][i](g);
+  });
+  function VIG0(g){ // IA: red neuronal
+    const pts = []; const layers = [[-4,4],[0,5],[4,3]];
+    layers.forEach(([x, n]) => { for (let k = 0; k < n; k++) { const y = 3 + (k - (n-1)/2) * 1.8; pts.push([x, y]); } });
+    const nodes = pts.map(([x, y], k) => { const s = mesh(new T.IcosahedronGeometry(.45, 1), k % 3 ? mats.wht : mats.acc, x, y, 0, g); return s; });
+    const lg = new T.BufferGeometry(), v = [];
+    pts.forEach(([x1, y1]) => pts.forEach(([x2, y2]) => { if (x2 - x1 === 4) v.push(x1, y1, 0, x2, y2, 0); }));
+    lg.setAttribute("position", new T.Float32BufferAttribute(v, 3)); g.add(new T.LineSegments(lg, mats.line));
+    const brain = mesh(new T.IcosahedronGeometry(1.6, 1), new T.MeshStandardMaterial({ color:0xf26b1d, wireframe:true }), 0, 9.5, 0, g);
+    anim.push(t => { nodes.forEach((n, k) => n.scale.setScalar(1 + .35 * Math.max(0, Math.sin(t*3 - k*.7)))); brain.rotation.y = t*.6; brain.rotation.x = t*.3; });
+  }
+  function VIG1(g){ // BIM + IA: edificio despiezado con instalaciones
+    const fl = [];
+    for (let f = 0; f < 4; f++) { const s = new T.Group(); g.add(s); fl.push(s);
+      box(9, .3, 7, mats.con, 0, 0, 0, s); for (const [x, z] of [[-4,-3],[4,-3],[-4,3],[4,3]]) box(.4, 2, .4, mats.wht, x, .3, z, s);
+      box(8.6, 2, .06, mats.glass, 0, .3, 3.4, s);
+      mesh(new T.CylinderGeometry(.12, .12, 8.4, 8), mats.red, 0, 1.9, -1, s).rotation.z = Math.PI/2;
+      mesh(new T.CylinderGeometry(.12, .12, 6, 8), mats.blue, 2, 1.9, 0, s).rotation.x = Math.PI/2;
+      box(1.2, .4, 6, mats.cyan, -2.4, 1.7, 0, s); }
+    anim.push(t => fl.forEach((s, f) => s.position.y = .5 + f * (2.4 + .9 * (1 + Math.sin(t*1.2)) / 2)));
+  }
+  function VIG2(g){ // Obra: grúa, excavadora, materiales
+    const cr = new T.Group(); cr.position.set(-4, 0, -3); g.add(cr);
+    box(.6, 12, .6, mats.yel, 0, 0, 0, cr); const j = new T.Group(); j.position.y = 12; cr.add(j);
+    box(10, .4, .4, mats.yel, 3.5, 0, 0, j); box(3, .4, .4, mats.yel, -2.5, 0, 0, j); box(1.2, 1, .8, mats.dark, -3.2, -1, 0, j);
+    box(.05, 5, .05, mats.dark, 7, -5, 0, j); box(1.8, .3, 1.8, mats.con, 7, -5.3, 0, j);
+    const ex = new T.Group(); ex.position.set(3, .4, 3); g.add(ex);
+    box(3.2, .8, 2, mats.dark, 0, 0, 0, ex); box(2.6, 1.4, 1.8, mats.yel, 0, .8, 0, ex); box(1, 1, 1.2, mats.glass, .7, 1.5, 0, ex);
+    const arm = new T.Group(); arm.position.set(-1, 1.8, 0); ex.add(arm); const a1 = box(3.4, .4, .4, mats.yel, -1.5, 0, 0, arm); a1.rotation.z = -.5;
+    for (let k = 0; k < 6; k++) box(1.6, .35, 1, k % 2 ? mats.con : mats.acc, 4, .4 + k*.35, -3.5);
+    anim.push(t => { j.rotation.y = Math.sin(t*.4) * 1.2; arm.rotation.z = Math.sin(t*1.1) * .25; ex.rotation.y = Math.sin(t*.3) * .4; });
+  }
+  function VIG3(g){ // Gestión: Gantt 3D
+    const rows = [[0,6],[2,5],[4,6],[7,3],[5,4],[9,2]], bars = [];
+    box(12, .3, 8, mats.wht, 0, .4, 0, g);
+    rows.forEach(([s, l], k) => { const b = box(1, .8, .9, k === 3 ? mats.acc : (k % 2 ? mats.cyan : mats.yel), 0, .7, -3 + k*1.25, g); b.userData = { s, l }; bars.push(b); });
+    const ms = mesh(new T.OctahedronGeometry(.6), mats.red, 5, 2, 3.5, g);
+    const line = box(.08, 3, 8, mats.red, 0, .7, 0, g);
+    anim.push(t => { const p = (Math.sin(t*.6) + 1) / 2; bars.forEach(b => { const L = b.userData.l * (.25 + .75 * p); b.scale.x = L; b.position.x = -5.5 + b.userData.s + L/2; }); line.position.x = -5.5 + 11 * p; ms.rotation.y = t; });
+  }
+  function VIG4(g){ // Contratos: documentos y sello
+    for (let k = 0; k < 9; k++) { const d = box(4.2, .12, 5.6, mats.wht, -1.5 + Math.sin(k)*.25, .4 + k*.14, Math.cos(k)*.25, g); d.rotation.y = Math.sin(k*2.3) * .12; }
+    for (let k = 0; k < 4; k++) box(4.2, .12, 5.6, mats.wht, 3.5, .4 + k*.14, -1, g).rotation.y = .3;
+    const pen = mesh(new T.CylinderGeometry(.15, .05, 4.5, 8), mats.dark, 3, 1.4, 2.6, g); pen.rotation.z = Math.PI/2; pen.rotation.y = .6;
+    const seal = new T.Group(); seal.position.set(-1.5, 3.5, 0); g.add(seal); cyl(.9, .9, .4, mats.red, 0, 0, 0, seal); cyl(.3, .3, 1.6, mats.dark, 0, .4, 0, seal); mesh(new T.SphereGeometry(.5, 10, 8), mats.dark, 0, 2.2, 0, seal);
+    anim.push(t => { const p = Math.max(0, Math.sin(t*1.6)); seal.position.y = 2 + p * 2.5; });
+  }
+  function VIG5(g){ // BIM Management: contenedores CDE
+    const cs = [], cols = [mats.acc, mats.cyan, mats.wht, mats.grn];
+    for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) { const c = box(1.5, 1.5, 1.5, cols[(x + y*2 + z) % 4], (x-1)*2, .6 + y*2, (z-1)*2, g); c.userData = { y:.6 + y*2, k:x*9 + y*3 + z }; cs.push(c); }
+    anim.push(t => cs.forEach(c => { const k = c.userData.k; c.position.y = c.userData.y + (k % 5 === 0 ? Math.max(0, Math.sin(t*1.3 + k)) * 1.6 : 0); }));
+  }
+  function VIG6(g){ // Ingeniería y diseño: torre paramétrica
+    const sl = [];
+    for (let k = 0; k < 16; k++) { const s = box(4.5 - k*.08, .35, 4.5 - k*.08, k % 4 ? mats.wht : mats.acc, 0, .4 + k*.8, 0, g); sl.push(s); }
+    anim.push(t => sl.forEach((s, k) => s.rotation.y = k * .09 * (1.2 + Math.sin(t*.7))));
+  }
+  function VIG7(g){ // Liderazgo: equipo con cascos
+    const p = (x, z, m, h = 1) => { const q = new T.Group(); q.position.set(x, .4, z); g.add(q); cyl(.45, .55, 1.6*h, m, 0, 0, 0, q); mesh(new T.SphereGeometry(.42, 12, 10), mats.skin, 0, 1.6*h + .45, 0, q); mesh(new T.SphereGeometry(.5, 12, 8, 0, Math.PI*2, 0, Math.PI/2), mats.yel, 0, 1.6*h + .55, 0, q); return q; };
+    cyl(1.6, 1.8, 1, mats.con, 0, .4, 0, g); const lead = p(0, 0, mats.acc, 1.1); lead.position.y = 1.4;
+    const team = []; for (let k = 0; k < 7; k++) { const a = k / 7 * Math.PI * 2; team.push(p(Math.cos(a)*4.2, Math.sin(a)*4.2, k % 2 ? mats.blue : mats.dark)); }
+    anim.push(t => { lead.rotation.y = t * .8; team.forEach((q, k) => q.position.y = .4 + Math.abs(Math.sin(t*2 + k)) * .25); });
+  }
+  function VIG8(g){ // Transformación: escalera de madurez
+    const st = []; const cs = [0x5b6068, 0x7a6a5c, 0x9c6e4c, 0xc06c35, 0xe06b23, 0xf26b1d];
+    cs.forEach((c, k) => st.push(box(2, 1 + k*1.3, 4, M(c), -5 + k*2, .4, 0, g)));
+    const fl = new T.Group(); fl.position.set(5, .4 + 7.5, 0); g.add(fl); box(.12, 3, .12, mats.wht, 0, 0, 0, fl); const flag = box(1.6, 1, .05, mats.acc, .8, 1.9, 0, fl);
+    anim.push(t => { flag.scale.x = 1 + Math.sin(t*4) * .12; st.forEach((s, k) => s.scale.y = 1 + .04 * Math.sin(t*2 - k)); });
+  }
+  function VIG9(g){ // Innovación: dron y nube de puntos
+    const N = 1400, v = [];
+    for (let k = 0; k < N; k++) { const h = Math.random() * 7, fx = Math.random() < .5, s = Math.random() * 6 - 3; const r = 3 - h * .15;
+      v.push(fx ? (Math.random() < .5 ? -r : r) : s * r / 3, .4 + h, fx ? s * r / 3 : (Math.random() < .5 ? -r : r)); }
+    const pg = new T.BufferGeometry(); pg.setAttribute("position", new T.Float32BufferAttribute(v, 3));
+    const pc = new T.Points(pg, new T.PointsMaterial({ color:0x3fc1d9, size:.13 })); g.add(pc);
+    const dr = new T.Group(); g.add(dr); box(1.4, .4, 1.4, mats.wht, 0, 0, 0, dr); const rot = [];
+    for (const [x, z] of [[-1.3,-1.3],[1.3,-1.3],[-1.3,1.3],[1.3,1.3]]) { const arm = box(1.6, .12, .16, mats.dark, x/2, .14, z/2, dr); arm.rotation.y = Math.atan2(z, x) * -1;
+      const r = box(1.4, .04, .14, mats.acc, x, .35, z, dr); rot.push(r); }
+    box(.5, .4, .5, mats.dark, 0, -.4, 0, dr);
+    anim.push(t => { dr.position.set(Math.cos(t*.5) * 4.5, 9 + Math.sin(t*1.3) * .6, Math.sin(t*.5) * 4.5); dr.rotation.y = -t*.5; rot.forEach(r => r.rotation.y = t * 30); pc.rotation.y = t * .05; });
+  }
+
+  // Cámara
+  const camPos = new T.Vector3(46, 34, 52), look = new T.Vector3(0, 6, 0), tPos = camPos.clone(), tLook = look.clone();
+  cam.position.copy(camPos);
+  go = (scene, i) => {
+    const built = Math.min(FL, Math.round(i / (STEPS.length - 1) * FL));
+    floors.forEach((f, k) => { f.userData.on = k < built; });
+    if (typeof scene === "number") {
+      const { g, a } = spots[scene], d = 24, b = a + .35;
+      tPos.set(Math.cos(b) * (RING + d), 13, Math.sin(b) * (RING + d)); tLook.set(g.position.x, 4.5, g.position.z);
+    } else {
+      const ang = { site:.7 + i * .25, tower:2.4, done:3.6 }[scene];
+      const d = scene === "done" ? 70 : 46;
+      tPos.set(Math.cos(ang) * d, scene === "done" ? 48 : 22, Math.sin(ang) * d); tLook.set(0, scene === "done" ? 4 : 10, 0);
+    }
+    if (RM) { camPos.copy(tPos); look.copy(tLook); }
+  };
+  function size(){
+    const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h;
+    if (w > 900) cam.setViewOffset(w, h, 230, 0, w, h); else cam.setViewOffset(w, h, 0, h * .27, w, h);
+    cam.updateProjectionMatrix();
+  }
+  addEventListener("resize", size); size();
+  const clk = new T.Clock();
+  (function loop(){
+    const dt = Math.min(clk.getDelta(), .05), t = RM ? 0 : clk.elapsedTime, k = RM ? 1 : 1 - Math.pow(.02, dt);
+    camPos.lerp(tPos, k); look.lerp(tLook, k); cam.position.copy(camPos); cam.lookAt(look);
+    floors.forEach(f => { const s = f.userData.on ? 1 : .01; f.scale.y += (s - f.scale.y) * (RM ? 1 : k * 1.5); f.visible = f.scale.y > .05; });
+    if (!RM) { jib.rotation.y = Math.sin(t*.25) * 1.4; hook.scale.y = 1 + Math.sin(t*.7) * .3; anim.forEach(f => f(t)); }
+    R.render(sc, cam); requestAnimationFrame(loop);
+  })();
+}
+show(0);
+}
 </script>
 </body>
 </html>

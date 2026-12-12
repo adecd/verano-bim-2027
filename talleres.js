@@ -4,7 +4,8 @@ window.TALLERES = [
     "Claude para ingenieros", "Claude para arquitectos", "Claude para BIM", "Claude para gestión de proyectos",
     "Claude para ejecución de obras", "Consultas, informes y documentación técnica con IA", "Dashboards con IA",
     "Creación de asistentes técnicos especializados", "Agentes de IA", "Creación de aplicaciones de ingeniería con IA",
-    "Arquitectura de sistemas con IA" ]},
+    "Arquitectura de sistemas con IA",
+    "Claude para ingenieros senior: IA desde cero y a tu ritmo", "IA para profesionales con trayectoria: convierte tu experiencia en ventaja" ]},
   { cat: "BIM + IA", items: [
     "Modelado BIM + IA de arquitectura", "Modelado BIM + IA de estructuras", "Modelado BIM + IA de instalaciones sanitarias",
     "Modelado BIM + IA de instalaciones eléctricas", "Modelado BIM + IA de instalaciones mecánicas",
@@ -14,7 +15,8 @@ window.TALLERES = [
     "Generación de planos BIM + IA II: estructuras e instalaciones", "Metrados con IA", "Presupuestos BIM",
     "Gestión de costos 5D con BIM", "Coordinación BIM + IA", "Coordinación BIM de hospitales",
     "Coordinación BIM de colegios", "Coordinación BIM de multifamiliares", "Control de calidad de modelos BIM con IA",
-    "Revisión de proyectos BIM", "Expedientes técnicos BIM + IA" ]},
+    "Revisión de proyectos BIM", "Expedientes técnicos BIM + IA",
+    "BIM para profesionales senior: de AutoCAD a Revit sin complicaciones", "Revisar modelos BIM sin ser modelador (para gerentes y supervisores)" ]},
   { cat: "Productividad y ejecución de obras + IA", items: [
     "Last Planner + IA", "Lookahead Planning + IA", "Residente de obra + IA", "Supervisión de obra + IA",
     "Cuaderno de obra + IA", "Gestión de consultas técnicas y RFI con IA", "Control de materiales y almacenes con IA",
@@ -46,7 +48,8 @@ window.TALLERES = [
   { cat: "Liderazgo y desarrollo profesional", items: [
     "Liderazgo de equipos de construcción", "Liderazgo de equipos híbridos: personas e IA",
     "Comunicación efectiva para profesionales de la construcción", "Estrategia personal y profesional",
-    "Desarrollo de marca personal para ingenieros y arquitectos", "Creación de un portafolio profesional con IA" ]},
+    "Desarrollo de marca personal para ingenieros y arquitectos", "Creación de un portafolio profesional con IA",
+    "Mentoría y transferencia de conocimiento: enseña lo que sabes", "Consultoría independiente después de los 50" ]},
   { cat: "Transformación organizacional", items: [
     "Diagnóstico de madurez BIM", "Implementación BIM en el sector privado", "Implementación BIM en el sector público",
     "Implementación de PMO", "Implementación de inteligencia artificial", "Gobernanza de datos e inteligencia artificial" ]},
