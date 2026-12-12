@@ -134,7 +134,58 @@ const STEPS = [
     <div class="gift">Sorteamos 100 accesos a los talleres del Verano BIM + IA 2027: presenciales en Arequipa y virtuales desde cualquier lugar. El sorteo será el 23 de diciembre.</div>
     <p class="mu">Recorre esta obra virtual y elige lo que realmente quieres aprender. Los talleres más votados formarán parte de nuestra programación, que presentaremos el 23 de diciembre. Te tomará unos 3 minutos.</p>
     <p class="mu">Conoce la Escuela de Construcción Digital en <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener" style="color:var(--acct)">escuelaconstrucciondigital.com</a></p>`, next:"Comenzar el recorrido" },
-  { scene:"site", where:["Paso 1", "Tus datos"], html:() => `
+  ...CATS.map((c, i) => ({ scene:i, where:[`Categoría ${i+1} de ${CATS.length}`, c.cat], html:() => `
+    <div class="k">Categoría ${i+1} de ${CATS.length}</div>
+    <h2>${esc(c.cat)}</h2>
+    <p class="mu">${esc(DESC[i])}</p>
+    <p class="mu">Selecciona los talleres que te gustaría llevar. Puedes marcar varios o continuar sin elegir ninguno en esta categoría.</p>
+    <span class="cnt" id="cc">${picked().length} talleres elegidos</span>
+    <div class="tl">${c.items.map(t => `<label class="chip"><input type="checkbox" name="cat${i}" value="${esc(t)}"${(S["cat"+i]||[]).includes(t)?" checked":""}>${esc(t)}</label>`).join("")}</div>`,
+    mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " talleres elegidos"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
+    nextLabel: () => (S["cat"+i]||[]).length ? "Siguiente" : "Saltar categoría" })),
+  { scene:"site", where:["Paso 11", "Tu top 3"], skip:() => picked().length <= 1, html:() => `
+    <h2>Si solo pudieras elegir tres… ¿cuáles serían?</h2>
+    <p class="mu">Ya elegiste ${picked().length} talleres. Ahora marca tus favoritos en orden de prioridad (hasta tres). Tu elección nos ayudará a definir el programa.</p>
+    <div class="rank tl">${picked().map(t => { const k = (S.top3||[]).indexOf(t); return `<label class="chip"><input type="checkbox" name="rk" value="${esc(t)}"${k>=0?" checked":""}>${esc(t)}<b>${k>=0?k+1:""}</b></label>`; }).join("")}</div>`,
+    mount(){ document.querySelectorAll("input[name=rk]").forEach(x => x.addEventListener("change", () => {
+      let t = S.top3 || []; t = x.checked ? [...t, x.value] : t.filter(v => v !== x.value);
+      if (t.length > 3) { x.checked = false; t = t.slice(0,3); }
+      S.top3 = t; document.querySelectorAll("input[name=rk]").forEach(y => { const k = t.indexOf(y.value); y.checked = k >= 0; y.parentElement.querySelector("b").textContent = k >= 0 ? k+1 : ""; }); })); },
+    read(){} },
+  { scene:"tower", where:["Paso 12", "Propón tu taller"], html:() => `
+    <h2>¿Qué más te gustaría aprender?</h2>
+    <p class="mu">Quizás hay una herramienta, un proceso o un problema de obra que todavía no hemos incluido. Cuéntanos tu idea. También queremos conocer a profesionales dispuestos a compartir lo que saben.</p>
+    ${field("propuesta_titulo","Nombre del taller que propones","text",0,'maxlength="150" placeholder="Ej.: Control de obra con Power BI e IA"')}
+    <label class="q" for="propuesta_detalle">¿Qué problema o tema te gustaría abordar?</label><textarea id="propuesta_detalle" maxlength="800">${esc(S.propuesta_detalle||"")}</textarea>
+    <label class="q">¿Te animarías a dictar este taller?</label>${chips("propuesta_dicta",["Sí, puedo dictarlo","Solo quiero tomarlo"])}
+    <label class="q">¿Por dónde conociste el sorteo?</label>${chips("como_se_entero",["Facebook","Instagram","LinkedIn","TikTok","YouTube","WhatsApp","Recomendación","Ya soy alumno/a"])}`,
+    check(){ if (!picked().length && !S.propuesta_titulo) return "Elige al menos un taller en las categorías o propón uno aquí."; } },
+  { scene:"tower", where:["Paso 13", "Tus horarios"], html:() => `
+    <h2>Encuentra tu momento para aprender</h2>
+    <p class="mu">Queremos que puedas aprender sin dejar de lado tus responsabilidades. Los talleres presenciales se realizarán en Arequipa y también podrás participar en vivo de manera virtual. Cada taller dura 4 horas, con 15 minutos de descanso intermedio. Los horarios están expresados en hora de Perú.</p>
+    <label class="q">¿Cómo prefieres participar? <span class="req">*</span></label>${chips("modalidad",["Presencial en Arequipa","Virtual en vivo","Cualquiera"])}
+    <label class="q">¿Qué días tienes disponibles? <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
+    <label class="q">¿En qué turnos podrías asistir? <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
+    check(){ if (!S.modalidad) return "Elige una modalidad."; if (!(S.dias||[]).length) return "Marca al menos un día."; if (!(S.turnos||[]).length) return "Marca al menos un turno."; } },
+  { scene:"tower", where:["Paso 14", "Tu perfil"], html:() => `
+    <h2>Conozcamos tu perfil profesional</h2>
+    <label class="q">Rango de edad <span class="req">*</span></label>${chips("edad",["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"])}
+    <label class="q">¿Cuál es tu profesión?</label>${chips("perfil",["Arquitecto/a","Ingeniero/a civil","Ingeniero/a de instalaciones","Técnico/a o dibujante","Estudiante","Otro"])}
+    <label class="q">¿En qué entorno trabajas actualmente?</label>${chips("situacion",["Constructora","Consultora o proyectista","Sector público","Independiente","Estudio o docencia","Buscando empleo"])}
+    <label class="q">¿Cuántos años de experiencia tienes?</label>${chips("experiencia",["Menos de 2","2 a 5","6 a 10","Más de 10"])}
+    <label class="q">¿Cómo describirías tu nivel en BIM?</label>${chips("nivel_bim",["Ninguno","Básico","Intermedio","Avanzado"])}
+    <label class="q">¿Con qué frecuencia utilizas IA en tu trabajo?</label>${chips("uso_ia",["Nunca","A veces","Todos los días"])}`,
+    check(){ if (!S.edad) return "Indica tu rango de edad."; } },
+  { scene:"tower", where:["Paso 15", "Cómo te capacitas"], html:() => `
+    <h2>Las herramientas de tu día a día</h2>
+    <label class="q">¿Qué herramientas digitales utilizas actualmente?</label>${chips("software",["Revit","AutoCAD","Civil 3D","Navisworks","ACC / BIM 360","Dynamo","MS Project","Primavera P6","Power BI","Excel","ChatGPT","Claude","Otro"],1)}
+    <label class="q">¿Quién financia habitualmente tu formación?</label>${chips("quien_paga",["Yo","Mi empresa","Entre los dos"])}
+    <label class="q">¿Cuánto estarías dispuesto a invertir en un taller de 4 horas?</label>${chips("presupuesto",[["Hasta S/ 50","US$ 15"],["S/ 50 a 100","US$ 15–30"],["S/ 100 a 200","US$ 30–55"],["Más de S/ 200","US$ 55+"],["Solo si es gratis"]])}
+    <label class="q">¿También te gustaría llevar esta formación a tu equipo o empresa?</label>${chips("interes_corporativo",["Sí","Tal vez","No"])}
+    <div id="empw"></div>`,
+    mount(){ const r = () => { $("empw").innerHTML = ["Sí","Tal vez"].includes(S.interes_corporativo) ? field("empresa","Nombre de tu empresa u organización","text",0,'maxlength="120" autocomplete="organization"') : ""; };
+      document.querySelectorAll("input[name=interes_corporativo]").forEach(x => x.addEventListener("change", () => { S.interes_corporativo = x.value; r(); })); r(); } },
+  { scene:"tower", where:["Paso 16", "Tus datos"], html:() => `
     <h2>¿A quién contactamos si gana?</h2>
     ${field("nombre","Nombres y apellidos","text",1,'maxlength="120" autocomplete="name"')}
     ${field("correo","Correo electrónico","email",1,'maxlength="160" autocomplete="email"')}
@@ -149,56 +200,6 @@ const STEPS = [
       if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.correo||"")) return "Revisa que tu correo electrónico esté bien escrito.";
       if ((S.whatsapp||"").replace(/\D/g,"").length < 7) return "Ingresa un número de WhatsApp válido.";
       if (!S.pais) return "Indica tu país."; } },
-  { scene:"site", where:["Paso 2", "Tu perfil"], html:() => `
-    <h2>Conozcamos tu perfil profesional</h2>
-    <label class="q">Rango de edad <span class="req">*</span></label>${chips("edad",["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"])}
-    <label class="q">¿Cuál es tu profesión?</label>${chips("perfil",["Arquitecto/a","Ingeniero/a civil","Ingeniero/a de instalaciones","Técnico/a o dibujante","Estudiante","Otro"])}
-    <label class="q">¿En qué entorno trabajas actualmente?</label>${chips("situacion",["Constructora","Consultora o proyectista","Sector público","Independiente","Estudio o docencia","Buscando empleo"])}
-    <label class="q">¿Cuántos años de experiencia tienes?</label>${chips("experiencia",["Menos de 2","2 a 5","6 a 10","Más de 10"])}
-    <label class="q">¿Cómo describirías tu nivel en BIM?</label>${chips("nivel_bim",["Ninguno","Básico","Intermedio","Avanzado"])}
-    <label class="q">¿Con qué frecuencia utilizas IA en tu trabajo?</label>${chips("uso_ia",["Nunca","A veces","Todos los días"])}`,
-    check(){ if (!S.edad) return "Indica tu rango de edad."; } },
-  { scene:"site", where:["Paso 3", "Cómo te capacitas"], html:() => `
-    <h2>Las herramientas de tu día a día</h2>
-    <label class="q">¿Qué herramientas digitales utilizas actualmente?</label>${chips("software",["Revit","AutoCAD","Civil 3D","Navisworks","ACC / BIM 360","Dynamo","MS Project","Primavera P6","Power BI","Excel","ChatGPT","Claude","Otro"],1)}
-    <label class="q">¿Quién financia habitualmente tu formación?</label>${chips("quien_paga",["Yo","Mi empresa","Entre los dos"])}
-    <label class="q">¿Cuánto estarías dispuesto a invertir en un taller de 4 horas?</label>${chips("presupuesto",[["Hasta S/ 50","US$ 15"],["S/ 50 a 100","US$ 15–30"],["S/ 100 a 200","US$ 30–55"],["Más de S/ 200","US$ 55+"],["Solo si es gratis"]])}
-    <label class="q">¿También te gustaría llevar esta formación a tu equipo o empresa?</label>${chips("interes_corporativo",["Sí","Tal vez","No"])}
-    <div id="empw"></div>`,
-    mount(){ const r = () => { $("empw").innerHTML = ["Sí","Tal vez"].includes(S.interes_corporativo) ? field("empresa","Nombre de tu empresa u organización","text",0,'maxlength="120" autocomplete="organization"') : ""; };
-      document.querySelectorAll("input[name=interes_corporativo]").forEach(x => x.addEventListener("change", () => { S.interes_corporativo = x.value; r(); })); r(); } },
-  { scene:"site", where:["Paso 4", "Tus horarios"], html:() => `
-    <h2>Encuentra tu momento para aprender</h2>
-    <p class="mu">Queremos que puedas aprender sin dejar de lado tus responsabilidades. Los talleres presenciales se realizarán en Arequipa y también podrás participar en vivo de manera virtual. Cada taller dura 4 horas, con 15 minutos de descanso intermedio. Los horarios están expresados en hora de Perú.</p>
-    <label class="q">¿Cómo prefieres participar? <span class="req">*</span></label>${chips("modalidad",["Presencial en Arequipa","Virtual en vivo","Cualquiera"])}
-    <label class="q">¿Qué días tienes disponibles? <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
-    <label class="q">¿En qué turnos podrías asistir? <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
-    check(){ if (!S.modalidad) return "Elige una modalidad."; if (!(S.dias||[]).length) return "Marca al menos un día."; if (!(S.turnos||[]).length) return "Marca al menos un turno."; } },
-  ...CATS.map((c, i) => ({ scene:i, where:[`Categoría ${i+1} de ${CATS.length}`, c.cat], html:() => `
-    <div class="k">Categoría ${i+1} de ${CATS.length}</div>
-    <h2>${esc(c.cat)}</h2>
-    <p class="mu">${esc(DESC[i])}</p>
-    <p class="mu">Selecciona los talleres que te gustaría llevar. Puedes marcar varios o continuar sin elegir ninguno en esta categoría.</p>
-    <span class="cnt" id="cc">${picked().length} talleres elegidos</span>
-    <div class="tl">${c.items.map(t => `<label class="chip"><input type="checkbox" name="cat${i}" value="${esc(t)}"${(S["cat"+i]||[]).includes(t)?" checked":""}>${esc(t)}</label>`).join("")}</div>`,
-    mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " talleres elegidos"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
-    nextLabel: () => (S["cat"+i]||[]).length ? "Siguiente" : "Saltar categoría" })),
-  { scene:"site", where:["Paso 5", "Tu top 3"], skip:() => picked().length <= 1, html:() => `
-    <h2>Si solo pudieras elegir tres… ¿cuáles serían?</h2>
-    <p class="mu">Ya elegiste ${picked().length} talleres. Ahora marca tus favoritos en orden de prioridad (hasta tres). Tu elección nos ayudará a definir el programa.</p>
-    <div class="rank tl">${picked().map(t => { const k = (S.top3||[]).indexOf(t); return `<label class="chip"><input type="checkbox" name="rk" value="${esc(t)}"${k>=0?" checked":""}>${esc(t)}<b>${k>=0?k+1:""}</b></label>`; }).join("")}</div>`,
-    mount(){ document.querySelectorAll("input[name=rk]").forEach(x => x.addEventListener("change", () => {
-      let t = S.top3 || []; t = x.checked ? [...t, x.value] : t.filter(v => v !== x.value);
-      if (t.length > 3) { x.checked = false; t = t.slice(0,3); }
-      S.top3 = t; document.querySelectorAll("input[name=rk]").forEach(y => { const k = t.indexOf(y.value); y.checked = k >= 0; y.parentElement.querySelector("b").textContent = k >= 0 ? k+1 : ""; }); })); },
-    read(){} },
-  { scene:"tower", where:["Paso 6", "Propón tu taller"], html:() => `
-    <h2>¿Qué más te gustaría aprender?</h2>
-    <p class="mu">Quizás hay una herramienta, un proceso o un problema de obra que todavía no hemos incluido. Cuéntanos tu idea. También queremos conocer a profesionales dispuestos a compartir lo que saben.</p>
-    ${field("propuesta_titulo","Nombre del taller que propones","text",0,'maxlength="150" placeholder="Ej.: Control de obra con Power BI e IA"')}
-    <label class="q" for="propuesta_detalle">¿Qué problema o tema te gustaría abordar?</label><textarea id="propuesta_detalle" maxlength="800">${esc(S.propuesta_detalle||"")}</textarea>
-    <label class="q">¿Te animarías a dictar este taller?</label>${chips("propuesta_dicta",["Sí, puedo dictarlo","Solo quiero tomarlo"])}
-    <label class="q">¿Por dónde conociste el sorteo?</label>${chips("como_se_entero",["Facebook","Instagram","LinkedIn","TikTok","YouTube","WhatsApp","Recomendación","Ya soy alumno/a"])}` },
   { scene:"tower", where:["Último paso", "Participa"], html:() => `
     <h2>Tu verano empieza aquí</h2>
     <p class="mu">${picked().length ? `Elegiste ${picked().length} taller${picked().length>1?"es":""}. Tu opinión nos ayuda a construir una programación que responda a las necesidades de nuestra comunidad.` : "Tu propuesta también nos ayuda a construir el programa."} Revisa las bases y registra tu participación.</p>
