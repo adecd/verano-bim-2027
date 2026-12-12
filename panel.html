@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel · Verano BIM 2027</title>
+<style>
+  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#f5f5f4;--card:#fff;--accent:#f26b1d;--err:#b3261e}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+  header{background:var(--ink);color:#fff;padding:18px 20px}
+  header .wrap{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0}
+  header .tag{color:var(--accent);font-weight:700}
+  main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+  #login{max-width:380px;margin:60px auto}
+  #login h2{margin:0 0 12px;font-size:18px}
+  input[type=password],input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfcfcf;border-radius:8px}
+  button{font:inherit;font-weight:600;padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+  button.sec{background:#fff;color:var(--ink);border:1px solid #cfcfcf}
+  .err{color:var(--err);margin-top:10px;min-height:1.2em}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+  .kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
+  .kpi .l{color:var(--muted);font-size:14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+  h3{margin:0 0 12px;font-size:16px}
+  .bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+  .bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bar .t{background:#f1efed;border-radius:4px;height:16px}
+  .bar .f{background:var(--accent);height:16px;border-radius:4px;min-width:2px}
+  .bar .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+  .empty{color:var(--muted);font-size:14px}
+  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+  .tools input{flex:1;min-width:200px}
+  .tbl{overflow:auto;max-height:70vh}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{position:sticky;top:0;background:#fafafa;font-weight:600;white-space:nowrap}
+  td.s{max-width:280px}
+  .pill{display:inline-block;background:#fff4ec;border:1px solid #f7c9ab;border-radius:999px;padding:1px 8px;margin:1px;font-size:12px}
+  .muted{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><span class="tag">VERANO BIM 2027</span> · Panel de inscripciones</h1>
+  <div id="hdr" hidden><span class="muted" id="upd" style="color:#bbb"></span>
+    <button class="sec" id="reload">Actualizar</button> <button class="sec" id="logout">Salir</button></div>
+</div></header>
+
+<main>
+  <form id="login" class="card">
+    <h2>Acceso privado</h2>
+    <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password" required>
+    <div style="margin-top:12px"><button type="submit" style="width:100%">Entrar</button></div>
+    <div class="err" id="lerr"></div>
+  </form>
+
+  <div id="app" hidden>
+    <div class="kpis">
+      <div class="card kpi"><div class="v" id="k_total">0</div><div class="l">Inscritos</div></div>
+      <div class="card kpi"><div class="v" id="k_hoy">0</div><div class="l">Últimas 24 horas</div></div>
+      <div class="card kpi"><div class="v" id="k_semana">0</div><div class="l">Últimos 7 días</div></div>
+      <div class="card kpi"><div class="v" id="k_wa">0%</div><div class="l">Dejaron WhatsApp</div></div>
+      <div class="card kpi"><div class="v" id="k_nov">0%</div><div class="l">Aceptan novedades</div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px"><h3>Cursos y servicios más pedidos</h3><div id="c_serv"></div></div>
+
+    <div class="grid">
+      <div class="card"><h3>Profesión</h3><div id="c_perfil"></div></div>
+      <div class="card"><h3>Nivel BIM</h3><div id="c_nivel"></div></div>
+      <div class="card"><h3>País</h3><div id="c_pais"></div></div>
+      <div class="card"><h3>Cómo se enteraron</h3><div id="c_fuente"></div></div>
+      <div class="card"><h3>Modalidad</h3><div id="c_modal"></div></div>
+      <div class="card"><h3>Horario</h3><div id="c_hora"></div></div>
+      <div class="card"><h3>Inscripciones por día</h3><div id="c_dia"></div></div>
+      <div class="card"><h3>Otros servicios pedidos (texto libre)</h3><div id="c_otros"></div></div>
+    </div>
+
+    <div class="card">
+      <h3>Inscritos</h3>
+      <div class="tools">
+        <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, servicio…">
+        <button id="csv">Descargar CSV</button>
+        <button id="xls" class="sec">Descargar Excel</button>
+      </div>
+      <div class="muted" id="cnt" style="margin-bottom:8px"></div>
+      <div class="tbl"><table>
+        <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>País / Ciudad</th><th>Profesión</th><th>Nivel</th><th>Servicios</th><th>Modalidad</th><th>Horario</th><th>Fuente</th><th>Comentarios</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://cbmogqpecpifpcgaqass.supabase.co";
+const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // pública; los datos solo salen con la clave del panel
+const RPC = SUPABASE_URL + "/rest/v1/rpc/verano_bim_2027_resultados";
+const KEY = "vb27_panel";
+let DATA = [];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => new Date(d).toLocaleString("es-PE", {timeZone:"America/Lima", dateStyle:"short", timeStyle:"short"});
+const dayKey = d => new Date(d).toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+
+async function load(clave){
+  const r = await fetch(RPC, {method:"POST", headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"}, body:JSON.stringify({clave})});
+  if (!r.ok) { const t = await r.text(); throw new Error(t.includes("clave incorrecta") ? "Clave incorrecta." : "No se pudo cargar los datos."); }
+  return r.json();
+}
+
+async function enter(clave){
+  $("lerr").textContent = "";
+  try {
+    DATA = await load(clave);
+    sessionStorage.setItem(KEY, clave);
+    $("login").hidden = true; $("app").hidden = false; $("hdr").hidden = false;
+    render();
+  } catch(e){ sessionStorage.removeItem(KEY); $("login").hidden = false; $("lerr").textContent = e.message; }
+}
+
+function count(values){
+  const m = new Map();
+  for (const v of values) if (v) m.set(v, (m.get(v)||0)+1);
+  return [...m.entries()].sort((a,b)=>b[1]-a[1]);
+}
+function bars(el, entries, total){
+  if (!entries.length){ $(el).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  const max = Math.max(...entries.map(e=>e[1]));
+  $(el).innerHTML = entries.map(([k,n]) =>
+    `<div class="bar" title="${esc(k)}: ${n}"><span class="n">${esc(k)}</span><span class="t"><span class="f" style="display:block;width:${(n/max*100).toFixed(1)}%"></span></span><span class="c">${n}${total?` · ${Math.round(n/total*100)}%`:""}</span></div>`).join("");
+}
+
+function render(){
+  const D = DATA, T = D.length, now = Date.now();
+  $("k_total").textContent = T;
+  $("k_hoy").textContent = D.filter(r => now - new Date(r.creado_en) < 864e5).length;
+  $("k_semana").textContent = D.filter(r => now - new Date(r.creado_en) < 7*864e5).length;
+  $("k_wa").textContent = T ? Math.round(D.filter(r=>r.whatsapp).length/T*100)+"%" : "0%";
+  $("k_nov").textContent = T ? Math.round(D.filter(r=>r.acepta_novedades).length/T*100)+"%" : "0%";
+  $("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-PE",{timeZone:"America/Lima",timeStyle:"short"});
+
+  bars("c_serv", count(D.flatMap(r=>r.servicios||[])), T);
+  bars("c_perfil", count(D.map(r=>r.perfil==="Otro" && r.perfil_otro ? "Otro: "+r.perfil_otro : r.perfil)), T);
+  bars("c_nivel", count(D.map(r=>r.nivel_bim)), T);
+  bars("c_pais", count(D.map(r=>r.pais)), T);
+  bars("c_fuente", count(D.map(r=>r.como_se_entero)), T);
+  bars("c_modal", count(D.map(r=>r.modalidad)), T);
+  bars("c_hora", count(D.map(r=>r.horario)), T);
+  bars("c_dia", count(D.map(r=>dayKey(r.creado_en))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14));
+  const otros = D.filter(r=>r.servicios_otro);
+  $("c_otros").innerHTML = otros.length ? otros.slice(0,30).map(r=>`<div style="margin:4px 0;font-size:14px">• ${esc(r.servicios_otro)}</div>`).join("") : '<div class="empty">Nadie escribió otros servicios todavía</div>';
+  table();
+}
+
+function filtered(){
+  const q = $("q").value.trim().toLowerCase();
+  if (!q) return DATA;
+  return DATA.filter(r => [r.nombre,r.correo,r.whatsapp,r.pais,r.ciudad,r.perfil,r.perfil_otro,r.nivel_bim,(r.servicios||[]).join(" "),r.servicios_otro,r.modalidad,r.horario,r.como_se_entero,r.comentarios].join(" ").toLowerCase().includes(q));
+}
+function table(){
+  const rows = filtered();
+  $("cnt").textContent = `${rows.length} de ${DATA.length} inscritos`;
+  $("rows").innerHTML = rows.map(r => `<tr>
+    <td style="white-space:nowrap">${fmt(r.creado_en)}</td><td>${esc(r.nombre)}</td><td>${esc(r.correo)}</td><td style="white-space:nowrap">${esc(r.whatsapp)}</td>
+    <td>${esc([r.pais,r.ciudad].filter(Boolean).join(" / "))}</td><td>${esc(r.perfil==="Otro"&&r.perfil_otro?r.perfil_otro:r.perfil)}</td><td>${esc(r.nivel_bim)}</td>
+    <td class="s">${(r.servicios||[]).map(s=>`<span class="pill">${esc(s)}</span>`).join("")}${r.servicios_otro?`<div class="muted">${esc(r.servicios_otro)}</div>`:""}</td>
+    <td>${esc(r.modalidad)}</td><td>${esc(r.horario)}</td><td>${esc(r.como_se_entero)}</td><td class="s">${esc(r.comentarios)}</td></tr>`).join("");
+}
+
+const COLS = [["Fecha (Lima)",r=>fmt(r.creado_en)],["Nombre",r=>r.nombre],["Correo",r=>r.correo],["WhatsApp",r=>r.whatsapp],["País",r=>r.pais],["Ciudad",r=>r.ciudad],
+  ["Profesión",r=>r.perfil],["Profesión (otro)",r=>r.perfil_otro],["Nivel BIM",r=>r.nivel_bim],["Servicios",r=>(r.servicios||[]).join("; ")],["Otros servicios",r=>r.servicios_otro],
+  ["Modalidad",r=>r.modalidad],["Horario",r=>r.horario],["Cómo se enteró",r=>r.como_se_entero],["Comentarios",r=>r.comentarios],["Acepta novedades",r=>r.acepta_novedades?"Sí":"No"],["Origen (UTM)",r=>r.origen]];
+// Evita que Excel interprete celdas que empiezan con = + - @ como fórmulas
+const safe = v => { v = String(v ?? ""); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
+function download(name, mime, content){
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([content], {type:mime}));
+  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+}
+const stamp = () => new Date().toLocaleDateString("en-CA",{timeZone:"America/Lima"});
+$("csv").onclick = () => {
+  const rows = filtered();
+  const csv = [COLS.map(c=>c[0]), ...rows.map(r=>COLS.map(c=>safe(c[1](r))))]
+    .map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  download(`verano-bim-2027-inscritos-${stamp()}.csv`, "text/csv;charset=utf-8", "\ufeff" + csv);
+};
+$("xls").onclick = () => {
+  const rows = filtered();
+  const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1">
+    <tr>${COLS.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr>
+    ${rows.map(r=>`<tr>${COLS.map(c=>`<td style="mso-number-format:'\\@'">${esc(safe(c[1](r)))}</td>`).join("")}</tr>`).join("")}
+  </table></body></html>`;
+  download(`verano-bim-2027-inscritos-${stamp()}.xls`, "application/vnd.ms-excel;charset=utf-8", "\ufeff" + html);
+};
+
+$("q").addEventListener("input", table);
+$("login").addEventListener("submit", e => { e.preventDefault(); enter($("clave").value.trim()); });
+$("reload").onclick = () => enter(sessionStorage.getItem(KEY));
+$("logout").onclick = () => { sessionStorage.removeItem(KEY); DATA = []; location.reload(); };
+const saved = sessionStorage.getItem(KEY); if (saved) enter(saved);
+</script>
+</body>
+</html>

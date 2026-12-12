@@ -9,3 +9,8 @@ Las respuestas se guardan en Supabase, proyecto `ecd-pmo-platform`, tabla `publi
   `select * from public.verano_bim_2027_inscripciones order by creado_en desc;`
 
 Cada push a `main` se publica automáticamente en Vercel.
+
+## Panel privado
+`/panel` muestra totales, gráficos, la lista de inscritos y exporta CSV/Excel. Pide una clave.
+Los datos salen solo por la función `public.verano_bim_2027_resultados(clave)` (SECURITY DEFINER), que compara la clave contra un hash con sal guardado en `private.verano_bim_2027_panel` (esquema no expuesto por la API). La tabla sigue sin permitir SELECT a `anon`.
+Para cambiar la clave: actualizar `salt` y `hash` (sha256 en hex de salt||clave) en esa tabla.
