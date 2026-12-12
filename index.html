@@ -3,23 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verano BIM 2027 · Inscripción</title>
-<meta name="description" content="Inscríbete al Verano BIM 2027 de la Escuela de Construcción Digital y cuéntanos qué cursos y servicios te interesan.">
-<meta property="og:title" content="Verano BIM 2027 · Inscripción">
-<meta property="og:description" content="Cuéntanos qué cursos y servicios BIM necesitas este verano.">
+<title>Verano BIM + IA 2027 · Sorteo de 100 accesos</title>
+<meta name="description" content="Inscríbete al sorteo de 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.">
+<meta property="og:title" content="Verano BIM + IA 2027 · Sorteo de 100 accesos">
+<meta property="og:description" content="Elige los talleres que más te interesan y participa en el sorteo de 100 accesos.">
 <style>
-  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#fafafa;--card:#fff;--accent:#f26b1d;--accent-ink:#fff;--ok:#1d7a3a;--err:#b3261e}
+  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#fafafa;--card:#fff;--accent:#f26b1d;--accent-ink:#fff;--soft:#fff4ec;--err:#b3261e}
   *{box-sizing:border-box}
   body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-  header{background:var(--ink);color:#fff;padding:40px 20px 56px}
-  header .wrap{max-width:720px;margin:0 auto}
+  header{background:var(--ink);color:#fff;padding:40px 20px 60px}
+  header .wrap{max-width:760px;margin:0 auto}
   .tag{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
-  h1{font-size:clamp(28px,6vw,44px);margin:14px 0 8px;line-height:1.1}
-  header p{margin:0;color:#ddd;max-width:560px}
-  main{max-width:720px;margin:-32px auto 40px;padding:0 16px}
+  h1{font-size:clamp(28px,6vw,44px);margin:14px 0 12px;line-height:1.1}
+  header p{margin:0 0 10px;color:#ddd;max-width:620px}
+  .gift{margin-top:16px;background:rgba(242,107,29,.15);border:1px solid rgba(242,107,29,.5);border-radius:12px;padding:12px 14px;color:#fff;font-weight:600}
+  main{max-width:760px;margin:-34px auto 40px;padding:0 16px}
   form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-  fieldset{border:0;margin:0 0 22px;padding:0}
-  legend,label.q{display:block;font-weight:600;margin-bottom:6px}
+  fieldset{border:0;margin:0 0 26px;padding:0}
+  legend{display:block;font-weight:700;font-size:18px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  label.q{display:block;font-weight:600;margin-bottom:6px}
   .hint{font-weight:400;color:var(--muted);font-size:14px}
   .req{color:var(--accent)}
   .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -27,18 +30,36 @@
   input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfcfcf;border-radius:9px;background:#fff}
   input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
   .field{margin-bottom:16px}
-  .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  @media (max-width:560px){.opts{grid-template-columns:1fr}}
-  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer}
-  .opt:has(input:checked){border-color:var(--accent);background:#fff4ec}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;background:#fff}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--soft)}
+  .chip input{accent-color:var(--accent);margin:0}
+  .chip small{color:var(--muted)}
+  details.cat{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+  details.cat[open]{border-color:#f3c3a3}
+  details.cat summary{cursor:pointer;padding:12px 14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;list-style:none}
+  details.cat summary::-webkit-details-marker{display:none}
+  details.cat summary::after{content:"+";color:var(--accent);font-weight:700}
+  details.cat[open] summary::after{content:"–"}
+  .cnt{color:var(--accent);font-weight:700;font-size:14px;margin-left:auto}
+  .items{padding:0 10px 10px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  @media (max-width:560px){.items{grid-template-columns:1fr}}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:15px}
+  .opt:has(input:checked){border-color:var(--accent);background:var(--soft)}
+  .opt:has(input:disabled){opacity:.45;cursor:not-allowed}
   .opt input{margin-top:4px;accent-color:var(--accent)}
+  .picked{position:sticky;top:0;z-index:2;background:var(--ink);color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .picked b{color:var(--accent)}
   .consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin-bottom:10px}
   .consent input{margin-top:4px;accent-color:var(--accent)}
+  .bases{font-size:14px;color:var(--muted);border:1px dashed #d8d8d8;border-radius:10px;padding:4px 14px;margin-bottom:14px}
+  .bases summary{cursor:pointer;font-weight:600;color:var(--ink);padding:8px 0}
+  .bases ol{padding-left:20px;margin:6px 0 10px}
   button{width:100%;font:inherit;font-weight:700;font-size:17px;padding:14px;border:0;border-radius:10px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
   button[disabled]{opacity:.6;cursor:wait}
   .msg{margin-top:14px;padding:12px 14px;border-radius:9px;display:none}
   .msg.err{display:block;background:#fdecea;color:var(--err)}
-  .done{display:none;text-align:center;padding:40px 20px}
+  .done{display:none;text-align:center;padding:40px 20px;background:#fff;border:1px solid var(--line);border-radius:14px}
   .done h2{margin:0 0 8px}
   .hp{position:absolute;left:-9999px}
   footer{text-align:center;color:var(--muted);font-size:13px;padding:0 16px 30px}
@@ -46,163 +67,216 @@
 </head>
 <body>
 <header><div class="wrap">
-  <span class="tag">VERANO BIM 2027</span>
-  <h1>Este verano, lleva tu BIM al siguiente nivel</h1>
-  <p>Inscríbete y cuéntanos qué cursos y servicios necesitas. Con tus respuestas armamos la programación del Verano BIM 2027 de la Escuela de Construcción Digital.</p>
+  <span class="tag">VERANO BIM + IA 2027</span>
+  <h1>Vacaciones BIM 🏞️ + IA 🤖 2027</h1>
+  <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
+  <p>Una organización necesita orden y dominar sus herramientas digitales. Solo entonces la IA puede transformar sus procesos para siempre. Y para ser parte de ese cambio, los profesionales también tenemos que transformarnos.</p>
+  <div class="gift">🎁 Sorteamos 100 accesos a los talleres presenciales y virtuales del verano 2027. Para participar, solo completa tus datos aquí abajo.</div>
 </div></header>
 
 <main>
 <form id="f" novalidate>
   <fieldset>
-    <legend>Tus datos</legend>
-    <div class="field"><label class="q" for="nombre">Nombre y apellido <span class="req">*</span></label>
-      <input id="nombre" name="nombre" type="text" required maxlength="120" autocomplete="name"></div>
+    <legend>1. Tus datos</legend>
+    <p class="sub">Los usaremos para avisarte si ganas.</p>
+    <div class="field"><label class="q" for="nombre">Nombres y apellidos <span class="req">*</span></label>
+      <input id="nombre" type="text" required maxlength="120" autocomplete="name"></div>
     <div class="row">
       <div class="field"><label class="q" for="correo">Correo <span class="req">*</span></label>
-        <input id="correo" name="correo" type="email" required maxlength="160" autocomplete="email"></div>
-      <div class="field"><label class="q" for="whatsapp">WhatsApp <span class="hint">(con código de país)</span></label>
-        <input id="whatsapp" name="whatsapp" type="tel" maxlength="30" placeholder="+51 999 999 999" autocomplete="tel"></div>
+        <input id="correo" type="email" required maxlength="160" autocomplete="email"></div>
+      <div class="field"><label class="q" for="whatsapp">WhatsApp <span class="req">*</span> <span class="hint">(con código de país)</span></label>
+        <input id="whatsapp" type="tel" required maxlength="30" placeholder="+51 999 999 999" autocomplete="tel"></div>
     </div>
-    <div class="row">
-      <div class="field"><label class="q" for="pais">País</label>
-        <select id="pais" name="pais">
-          <option value="">Selecciona…</option>
-          <option>Perú</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Estados Unidos</option><option>Otro</option>
-        </select></div>
-      <div class="field"><label class="q" for="ciudad">Ciudad</label>
-        <input id="ciudad" name="ciudad" type="text" maxlength="80"></div>
-    </div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Tu perfil</legend>
     <div class="row">
       <div class="field"><label class="q" for="perfil">Profesión u ocupación</label>
-        <select id="perfil" name="perfil">
+        <select id="perfil">
           <option value="">Selecciona…</option>
           <option>Arquitecto/a</option><option>Ingeniero/a civil</option><option>Ingeniero/a estructural</option><option>Ingeniero/a sanitario</option><option>Ingeniero/a mecánico-eléctrico</option><option>Técnico/a o dibujante</option><option>Estudiante</option><option>Gerente o jefe de proyectos</option><option>Otro</option>
         </select></div>
       <div class="field"><label class="q" for="nivel_bim">Tu nivel en BIM</label>
-        <select id="nivel_bim" name="nivel_bim">
+        <select id="nivel_bim">
           <option value="">Selecciona…</option>
           <option>Ninguno, recién empiezo</option><option>Básico</option><option>Intermedio</option><option>Avanzado</option>
         </select></div>
     </div>
     <div class="field" id="perfil_otro_wrap" hidden><label class="q" for="perfil_otro">¿Cuál?</label>
-      <input id="perfil_otro" name="perfil_otro" type="text" maxlength="120"></div>
+      <input id="perfil_otro" type="text" maxlength="120"></div>
   </fieldset>
 
   <fieldset>
-    <legend>¿Qué cursos o servicios te interesan? <span class="req">*</span> <span class="hint">Marca todos los que quieras</span></legend>
-    <div class="opts" id="servicios">
-      <label class="opt"><input type="checkbox" name="servicios" value="Revit Arquitectura"> Revit Arquitectura</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Revit Estructuras"> Revit Estructuras</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Revit MEP"> Revit MEP (instalaciones)</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Coordinación BIM y Navisworks"> Coordinación BIM y Navisworks</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Autodesk Construction Cloud"> Autodesk Construction Cloud (ACC)</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Dynamo y automatización"> Dynamo y automatización</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Metrados y presupuestos 5D"> Metrados y presupuestos 5D</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Planificación 4D"> Planificación 4D</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Gestión BIM e ISO 19650"> Gestión BIM e ISO 19650</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Civil 3D e infraestructura"> Civil 3D e infraestructura</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="IA aplicada al BIM"> IA aplicada al BIM</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Certificación Autodesk"> Certificación Autodesk</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Capacitación para empresas"> Capacitación para mi empresa</label>
-      <label class="opt"><input type="checkbox" name="servicios" value="Consultoría o modelado BIM"> Consultoría o modelado BIM</label>
-    </div>
-    <div class="field" style="margin-top:12px"><label class="q" for="servicios_otro">¿Algo más que necesites? <span class="hint">(opcional)</span></label>
-      <input id="servicios_otro" name="servicios_otro" type="text" maxlength="300"></div>
-  </fieldset>
-
-  <fieldset>
-    <legend>Preferencias</legend>
+    <legend>2. ¿Dónde estás?</legend>
+    <p class="sub">Nos ayuda a decidir dónde hacer los talleres presenciales.</p>
     <div class="row">
-      <div class="field"><label class="q" for="modalidad">Modalidad</label>
-        <select id="modalidad" name="modalidad">
+      <div class="field"><label class="q" for="pais">País <span class="req">*</span></label>
+        <select id="pais" required>
           <option value="">Selecciona…</option>
-          <option>En vivo online</option><option>Grabado (a mi ritmo)</option><option>Presencial</option><option>Me da igual</option>
+          <option>Perú</option><option>Argentina</option><option>Bolivia</option><option>Chile</option><option>Colombia</option><option>Costa Rica</option><option>Ecuador</option><option>El Salvador</option><option>España</option><option>Guatemala</option><option>Honduras</option><option>México</option><option>Nicaragua</option><option>Panamá</option><option>Paraguay</option><option>Puerto Rico</option><option>República Dominicana</option><option>Uruguay</option><option>Venezuela</option><option>Estados Unidos</option><option>Otro</option>
         </select></div>
-      <div class="field"><label class="q" for="horario">Horario</label>
-        <select id="horario" name="horario">
+      <div class="field" id="region_wrap"><label class="q" for="region" id="region_lbl">Región / estado</label>
+        <select id="region_pe" hidden>
           <option value="">Selecciona…</option>
-          <option>Mañana</option><option>Tarde</option><option>Noche</option><option>Fines de semana</option>
-        </select></div>
+          <option>Lima Metropolitana</option><option>Lima Provincias</option><option>Callao</option><option>Amazonas</option><option>Áncash</option><option>Apurímac</option><option>Arequipa</option><option>Ayacucho</option><option>Cajamarca</option><option>Cusco</option><option>Huancavelica</option><option>Huánuco</option><option>Ica</option><option>Junín</option><option>La Libertad</option><option>Lambayeque</option><option>Loreto</option><option>Madre de Dios</option><option>Moquegua</option><option>Pasco</option><option>Piura</option><option>Puno</option><option>San Martín</option><option>Tacna</option><option>Tumbes</option><option>Ucayali</option>
+        </select>
+        <input id="region" type="text" maxlength="80"></div>
     </div>
+    <div class="field"><label class="q" for="ciudad">Ciudad o distrito</label>
+      <input id="ciudad" type="text" maxlength="80"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Tus horarios</legend>
+    <p class="sub">Cada taller dura 4 horas, con un descanso de 15 minutos al medio. Marca todo lo que te acomode (hora de Perú).</p>
+    <div class="field"><label class="q">Modalidad que prefieres <span class="req">*</span></label>
+      <div class="chips" id="modalidad">
+        <label class="chip"><input type="radio" name="modalidad" value="Presencial"> Presencial</label>
+        <label class="chip"><input type="radio" name="modalidad" value="Virtual en vivo"> Virtual en vivo</label>
+        <label class="chip"><input type="radio" name="modalidad" value="Cualquiera"> Cualquiera de las dos</label>
+      </div></div>
+    <div class="field"><label class="q">Días <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="dias" value="Lunes a viernes"> Lunes a viernes</label>
+        <label class="chip"><input type="checkbox" name="dias" value="Sábados"> Sábados</label>
+        <label class="chip"><input type="checkbox" name="dias" value="Domingos"> Domingos</label>
+      </div></div>
+    <div class="field"><label class="q">Turno <span class="req">*</span></label>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="turnos" value="Mañana"> Mañana <small>8:30 a 12:45</small></label>
+        <label class="chip"><input type="checkbox" name="turnos" value="Tarde"> Tarde <small>14:00 a 18:15</small></label>
+        <label class="chip"><input type="checkbox" name="turnos" value="Noche"> Noche <small>18:30 a 22:45</small></label>
+      </div></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>4. Elige tus talleres <span class="req">*</span></legend>
+    <p class="sub">Abre las categorías que te interesen y marca hasta <b id="maxn"></b> talleres. Escoger pocos nos ayuda a saber qué es lo que más quieres.</p>
+    <div class="picked"><span>Elegidos: <b id="pk">0</b> de <span id="pkmax"></span></span><span id="pklist" style="text-align:right;color:#ccc;font-size:13px"></span></div>
+    <div id="cats"></div>
+    <div class="field" style="margin-top:12px"><label class="q" for="servicios_otro">¿Algún taller que no esté en la lista? <span class="hint">(opcional)</span></label>
+      <input id="servicios_otro" type="text" maxlength="300"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>5. Último paso</legend>
     <div class="field"><label class="q" for="como_se_entero">¿Cómo te enteraste?</label>
-      <select id="como_se_entero" name="como_se_entero">
+      <select id="como_se_entero">
         <option value="">Selecciona…</option>
         <option>Facebook</option><option>Instagram</option><option>LinkedIn</option><option>TikTok</option><option>YouTube</option><option>WhatsApp</option><option>Recomendación</option><option>Ya soy alumno/a</option><option>Otro</option>
       </select></div>
-    <div class="field"><label class="q" for="comentarios">Comentarios <span class="hint">(opcional)</span></label>
-      <textarea id="comentarios" name="comentarios" rows="3" maxlength="1000"></textarea></div>
+
+    <details class="bases"><summary>Ver bases del sorteo</summary>
+      <ol>
+        <li>Se sortean 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
+        <li>Participa una vez por persona. Si te inscribes dos veces con el mismo correo, solo cuenta la primera inscripción.</li>
+        <li>Inscripciones hasta el <b>[fecha de cierre]</b>. El sorteo se realiza el <b>[fecha del sorteo]</b> y los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
+        <li>El acceso es personal e intransferible y no se puede canjear por dinero.</li>
+        <li>Los talleres presenciales se realizan en <b>[sede]</b>. Los gastos de traslado corren por cuenta de cada participante.</li>
+        <li>Si un ganador no responde en <b>[N]</b> días, su acceso pasa a la siguiente persona sorteada.</li>
+      </ol>
+    </details>
+
+    <input class="hp" type="text" id="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <label class="consent"><input type="checkbox" id="acepta_bases">
+      <span>Acepto las bases del sorteo. <span class="req">*</span></span></label>
+    <label class="consent"><input type="checkbox" id="acepta_datos">
+      <span>Autorizo a la Escuela de Construcción Digital a usar mis datos para gestionar el sorteo y contactarme sobre el Verano BIM + IA 2027, según la Ley N.° 29733 de Protección de Datos Personales. <span class="req">*</span></span></label>
+    <label class="consent"><input type="checkbox" id="acepta_novedades">
+      <span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>
   </fieldset>
 
-  <input class="hp" type="text" name="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-  <label class="consent"><input type="checkbox" id="acepta_datos" required>
-    <span>Acepto que la Escuela de Construcción Digital use mis datos para contactarme sobre el Verano BIM 2027. <span class="req">*</span></span></label>
-  <label class="consent"><input type="checkbox" id="acepta_novedades">
-    <span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>
-
-  <button id="btn" type="submit">Inscribirme</button>
+  <button id="btn" type="submit">Quiero participar</button>
   <div id="msg" class="msg" role="alert"></div>
 </form>
 
-<div id="done" class="done" style="background:#fff;border:1px solid var(--line);border-radius:14px">
-  <h2>¡Listo, ya estás inscrito/a! 🎉</h2>
-  <p>Gracias por contarnos qué necesitas. Te escribiremos pronto con la programación del Verano BIM 2027.</p>
+<div id="done" class="done">
+  <h2>¡Ya estás participando! 🎉</h2>
+  <p>Gracias por contarnos qué talleres te interesan. Te avisaremos por correo o WhatsApp si resultas ganador/a.</p>
 </div>
 </main>
 <footer>Escuela de Construcción Digital · Comunidad ECD</footer>
 
+<script src="/talleres.js"></script>
 <script>
 const SUPABASE_URL = "https://cbmogqpecpifpcgaqass.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // clave pública: solo permite INSERT en esta tabla
 const TABLE = "verano_bim_2027_inscripciones";
+const MAX = window.MAX_TALLERES;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const f = document.getElementById("f"), msg = document.getElementById("msg"), btn = document.getElementById("btn");
-const perfil = document.getElementById("perfil");
-perfil.addEventListener("change", () => { document.getElementById("perfil_otro_wrap").hidden = perfil.value !== "Otro"; });
+// Talleres por categoría
+$("maxn").textContent = MAX; $("pkmax").textContent = MAX;
+$("cats").innerHTML = TALLERES.map((c, i) => `
+  <details class="cat"><summary><span>${i+1}. ${esc(c.cat)} <span class="hint">· ${c.items.length} talleres</span></span><span class="cnt" data-cat="${i}"></span></summary>
+    <div class="items">${c.items.map(t => `<label class="opt"><input type="checkbox" name="taller" data-cat="${i}" value="${esc(t)}"> ${esc(t)}</label>`).join("")}</div>
+  </details>`).join("");
+const boxes = [...document.querySelectorAll('input[name=taller]')];
+function syncPicked(){
+  const sel = boxes.filter(b => b.checked);
+  $("pk").textContent = sel.length;
+  $("pklist").textContent = sel.length ? sel.map(b => b.value).join(" · ") : "";
+  boxes.forEach(b => { b.disabled = !b.checked && sel.length >= MAX; });
+  document.querySelectorAll(".cnt").forEach(el => {
+    const n = sel.filter(b => b.dataset.cat === el.dataset.cat).length; el.textContent = n ? `${n} ✓` : "";
+  });
+}
+boxes.forEach(b => b.addEventListener("change", syncPicked));
 
-function err(t){ msg.textContent = t; msg.className = "msg err"; }
-const v = id => { const x = document.getElementById(id).value.trim(); return x === "" ? null : x; };
+// Perfil "Otro"
+$("perfil").addEventListener("change", () => { $("perfil_otro_wrap").hidden = $("perfil").value !== "Otro"; });
+// Región: lista de departamentos para Perú
+function syncPais(){
+  const pe = $("pais").value === "Perú";
+  $("region_pe").hidden = !pe; $("region").hidden = pe;
+  $("region_lbl").textContent = pe ? "Departamento" : "Región / estado";
+  $("region_lbl").htmlFor = pe ? "region_pe" : "region";
+}
+$("pais").addEventListener("change", syncPais); syncPais();
 
-f.addEventListener("submit", async (e) => {
-  e.preventDefault(); msg.className = "msg";
-  if (f.empresa_web.value) return; // bot
-  const servicios = [...f.querySelectorAll('input[name=servicios]:checked')].map(c => c.value);
-  if (!v("nombre") || v("nombre").length < 2) return err("Escribe tu nombre y apellido.");
+function err(t){ $("msg").textContent = t; $("msg").className = "msg err"; }
+const v = id => { const x = $(id).value.trim(); return x === "" ? null : x; };
+const checked = name => [...document.querySelectorAll(`input[name=${name}]:checked`)].map(c => c.value);
+
+$("f").addEventListener("submit", async (e) => {
+  e.preventDefault(); $("msg").className = "msg";
+  if ($("empresa_web").value) return;
+  const talleres = checked("taller"), dias = checked("dias"), turnos = checked("turnos"), modalidad = checked("modalidad")[0] || null;
+  const region = $("pais").value === "Perú" ? v("region_pe") : v("region");
+  if (!v("nombre") || v("nombre").length < 2) return err("Escribe tus nombres y apellidos.");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("correo") || "")) return err("Revisa tu correo.");
-  if (servicios.length === 0 && !v("servicios_otro")) return err("Marca al menos un curso o servicio que te interese.");
-  if (!document.getElementById("acepta_datos").checked) return err("Necesitamos tu autorización para usar tus datos.");
+  if (!v("whatsapp") || v("whatsapp").replace(/\D/g,"").length < 7) return err("Escribe tu número de WhatsApp.");
+  if (!v("pais")) return err("Indica tu país.");
+  if (!modalidad) return err("Elige la modalidad que prefieres.");
+  if (!dias.length || !turnos.length) return err("Marca al menos un día y un turno.");
+  if (!talleres.length && !v("servicios_otro")) return err("Elige al menos un taller.");
+  if (!$("acepta_bases").checked) return err("Para participar debes aceptar las bases del sorteo.");
+  if (!$("acepta_datos").checked) return err("Necesitamos tu autorización para usar tus datos.");
 
   const params = new URLSearchParams(location.search);
   const origen = ["utm_source","utm_medium","utm_campaign"].map(k => params.get(k)).filter(Boolean).join(" / ") || null;
-
   const body = {
     nombre: v("nombre"), correo: v("correo").toLowerCase(), whatsapp: v("whatsapp"),
-    pais: v("pais"), ciudad: v("ciudad"), perfil: v("perfil"),
-    perfil_otro: perfil.value === "Otro" ? v("perfil_otro") : null,
-    nivel_bim: v("nivel_bim"), servicios, servicios_otro: v("servicios_otro"),
-    modalidad: v("modalidad"), horario: v("horario"), como_se_entero: v("como_se_entero"),
-    comentarios: v("comentarios"),
-    acepta_datos: true, acepta_novedades: document.getElementById("acepta_novedades").checked,
+    pais: v("pais"), region, ciudad: v("ciudad"),
+    perfil: v("perfil"), perfil_otro: $("perfil").value === "Otro" ? v("perfil_otro") : null, nivel_bim: v("nivel_bim"),
+    modalidad, dias, turnos, servicios: talleres, servicios_otro: v("servicios_otro"),
+    como_se_entero: v("como_se_entero"),
+    acepta_bases: true, acepta_datos: true, acepta_novedades: $("acepta_novedades").checked,
     origen: origen ? origen.slice(0,200) : null
   };
 
-  btn.disabled = true; btn.textContent = "Enviando…";
+  $("btn").disabled = true; $("btn").textContent = "Enviando…";
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
       method: "POST",
       headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
       body: JSON.stringify(body)
     });
+    if (r.status === 409) return err("Ya hay una inscripción con este correo. ¡Ya estás participando!");
     if (!r.ok) throw new Error(await r.text());
-    f.style.display = "none"; document.getElementById("done").style.display = "block";
+    $("f").style.display = "none"; $("done").style.display = "block";
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (x) {
     console.error(x); err("No pudimos enviar tu inscripción. Inténtalo de nuevo en un momento.");
-  } finally { btn.disabled = false; btn.textContent = "Inscribirme"; }
+  } finally { $("btn").disabled = false; $("btn").textContent = "Quiero participar"; }
 });
 </script>
 </body>

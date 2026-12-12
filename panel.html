@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel · Verano BIM 2027</title>
+<title>Panel · Verano BIM + IA 2027</title>
 <style>
   :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#f5f5f4;--card:#fff;--accent:#f26b1d;--err:#b3261e}
   *{box-sizing:border-box}
@@ -46,7 +46,7 @@
 </head>
 <body>
 <header><div class="wrap">
-  <h1><span class="tag">VERANO BIM 2027</span> · Panel de inscripciones</h1>
+  <h1><span class="tag">VERANO BIM + IA 2027</span> · Panel de inscripciones</h1>
   <div id="hdr" hidden><span class="muted" id="upd" style="color:#bbb"></span>
     <button class="sec" id="reload">Actualizar</button> <button class="sec" id="logout">Salir</button></div>
 </div></header>
@@ -66,37 +66,42 @@
       <div class="card kpi"><div class="v" id="k_semana">0</div><div class="l">Últimos 7 días</div></div>
       <div class="card kpi"><div class="v" id="k_wa">0%</div><div class="l">Dejaron WhatsApp</div></div>
       <div class="card kpi"><div class="v" id="k_nov">0%</div><div class="l">Aceptan novedades</div></div>
+      <div class="card kpi"><div class="v" id="k_prom">0</div><div class="l">Talleres elegidos por persona (promedio)</div></div>
     </div>
 
-    <div class="card" style="margin-bottom:14px"><h3>Cursos y servicios más pedidos</h3><div id="c_serv"></div></div>
+    <div class="grid">
+      <div class="card"><h3>Categorías más pedidas</h3><div class="muted" style="margin:-6px 0 8px">Personas que eligieron al menos un taller de la categoría</div><div id="c_cat"></div></div>
+      <div class="card"><h3>Modalidad</h3><div id="c_modal"></div><h3 style="margin-top:18px">Días</h3><div id="c_dias"></div><h3 style="margin-top:18px">Turno</h3><div id="c_turnos"></div></div>
+    </div>
+    <div class="card" style="margin-bottom:14px"><h3>Talleres más pedidos</h3><div id="c_serv"></div></div>
 
     <div class="grid">
       <div class="card"><h3>Profesión</h3><div id="c_perfil"></div></div>
       <div class="card"><h3>Nivel BIM</h3><div id="c_nivel"></div></div>
       <div class="card"><h3>País</h3><div id="c_pais"></div></div>
       <div class="card"><h3>Cómo se enteraron</h3><div id="c_fuente"></div></div>
-      <div class="card"><h3>Modalidad</h3><div id="c_modal"></div></div>
-      <div class="card"><h3>Horario</h3><div id="c_hora"></div></div>
+      <div class="card"><h3>Región / departamento</h3><div id="c_region"></div></div>
       <div class="card"><h3>Inscripciones por día</h3><div id="c_dia"></div></div>
-      <div class="card"><h3>Otros servicios pedidos (texto libre)</h3><div id="c_otros"></div></div>
+      <div class="card"><h3>Otros talleres pedidos (texto libre)</h3><div id="c_otros"></div></div>
     </div>
 
     <div class="card">
       <h3>Inscritos</h3>
       <div class="tools">
-        <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, servicio…">
+        <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, taller…">
         <button id="csv">Descargar CSV</button>
         <button id="xls" class="sec">Descargar Excel</button>
       </div>
       <div class="muted" id="cnt" style="margin-bottom:8px"></div>
       <div class="tbl"><table>
-        <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>País / Ciudad</th><th>Profesión</th><th>Nivel</th><th>Servicios</th><th>Modalidad</th><th>Horario</th><th>Fuente</th><th>Comentarios</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Ubicación</th><th>Profesión</th><th>Nivel</th><th>Talleres</th><th>Modalidad</th><th>Días</th><th>Turnos</th><th>Fuente</th></tr></thead>
         <tbody id="rows"></tbody>
       </table></div>
     </div>
   </div>
 </main>
 
+<script src="/talleres.js"></script>
 <script>
 const SUPABASE_URL = "https://cbmogqpecpifpcgaqass.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // pública; los datos solo salen con la clave del panel
@@ -146,13 +151,17 @@ function render(){
   $("k_nov").textContent = T ? Math.round(D.filter(r=>r.acepta_novedades).length/T*100)+"%" : "0%";
   $("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-PE",{timeZone:"America/Lima",timeStyle:"short"});
 
+  $("k_prom").textContent = T ? (D.reduce((a,r)=>a+(r.servicios||[]).length,0)/T).toFixed(1) : "0";
+  bars("c_cat", count(D.flatMap(r=>[...new Set((r.servicios||[]).map(s=>CATEGORIA_DE[s]||"Otros"))])), T);
   bars("c_serv", count(D.flatMap(r=>r.servicios||[])), T);
+  bars("c_dias", count(D.flatMap(r=>r.dias||[])), T);
+  bars("c_turnos", count(D.flatMap(r=>r.turnos||[])), T);
+  bars("c_region", count(D.map(r=>r.region ? (r.pais && r.pais!=="Perú" ? r.region+" ("+r.pais+")" : r.region) : null)), T);
   bars("c_perfil", count(D.map(r=>r.perfil==="Otro" && r.perfil_otro ? "Otro: "+r.perfil_otro : r.perfil)), T);
   bars("c_nivel", count(D.map(r=>r.nivel_bim)), T);
   bars("c_pais", count(D.map(r=>r.pais)), T);
   bars("c_fuente", count(D.map(r=>r.como_se_entero)), T);
   bars("c_modal", count(D.map(r=>r.modalidad)), T);
-  bars("c_hora", count(D.map(r=>r.horario)), T);
   bars("c_dia", count(D.map(r=>dayKey(r.creado_en))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14));
   const otros = D.filter(r=>r.servicios_otro);
   $("c_otros").innerHTML = otros.length ? otros.slice(0,30).map(r=>`<div style="margin:4px 0;font-size:14px">• ${esc(r.servicios_otro)}</div>`).join("") : '<div class="empty">Nadie escribió otros servicios todavía</div>';
@@ -162,21 +171,21 @@ function render(){
 function filtered(){
   const q = $("q").value.trim().toLowerCase();
   if (!q) return DATA;
-  return DATA.filter(r => [r.nombre,r.correo,r.whatsapp,r.pais,r.ciudad,r.perfil,r.perfil_otro,r.nivel_bim,(r.servicios||[]).join(" "),r.servicios_otro,r.modalidad,r.horario,r.como_se_entero,r.comentarios].join(" ").toLowerCase().includes(q));
+  return DATA.filter(r => [r.nombre,r.correo,r.whatsapp,r.pais,r.ciudad,r.perfil,r.perfil_otro,r.nivel_bim,(r.servicios||[]).join(" "),r.servicios_otro,r.modalidad,(r.dias||[]).join(" "),(r.turnos||[]).join(" "),r.region,r.como_se_entero,r.comentarios].join(" ").toLowerCase().includes(q));
 }
 function table(){
   const rows = filtered();
   $("cnt").textContent = `${rows.length} de ${DATA.length} inscritos`;
   $("rows").innerHTML = rows.map(r => `<tr>
     <td style="white-space:nowrap">${fmt(r.creado_en)}</td><td>${esc(r.nombre)}</td><td>${esc(r.correo)}</td><td style="white-space:nowrap">${esc(r.whatsapp)}</td>
-    <td>${esc([r.pais,r.ciudad].filter(Boolean).join(" / "))}</td><td>${esc(r.perfil==="Otro"&&r.perfil_otro?r.perfil_otro:r.perfil)}</td><td>${esc(r.nivel_bim)}</td>
+    <td>${esc([r.pais,r.region,r.ciudad].filter(Boolean).join(" / "))}</td><td>${esc(r.perfil==="Otro"&&r.perfil_otro?r.perfil_otro:r.perfil)}</td><td>${esc(r.nivel_bim)}</td>
     <td class="s">${(r.servicios||[]).map(s=>`<span class="pill">${esc(s)}</span>`).join("")}${r.servicios_otro?`<div class="muted">${esc(r.servicios_otro)}</div>`:""}</td>
-    <td>${esc(r.modalidad)}</td><td>${esc(r.horario)}</td><td>${esc(r.como_se_entero)}</td><td class="s">${esc(r.comentarios)}</td></tr>`).join("");
+    <td>${esc(r.modalidad)}</td><td>${esc((r.dias||[]).join(", "))}</td><td>${esc((r.turnos||[]).join(", "))}</td><td>${esc(r.como_se_entero)}</td></tr>`).join("");
 }
 
-const COLS = [["Fecha (Lima)",r=>fmt(r.creado_en)],["Nombre",r=>r.nombre],["Correo",r=>r.correo],["WhatsApp",r=>r.whatsapp],["País",r=>r.pais],["Ciudad",r=>r.ciudad],
-  ["Profesión",r=>r.perfil],["Profesión (otro)",r=>r.perfil_otro],["Nivel BIM",r=>r.nivel_bim],["Servicios",r=>(r.servicios||[]).join("; ")],["Otros servicios",r=>r.servicios_otro],
-  ["Modalidad",r=>r.modalidad],["Horario",r=>r.horario],["Cómo se enteró",r=>r.como_se_entero],["Comentarios",r=>r.comentarios],["Acepta novedades",r=>r.acepta_novedades?"Sí":"No"],["Origen (UTM)",r=>r.origen]];
+const COLS = [["Fecha (Lima)",r=>fmt(r.creado_en)],["Nombre",r=>r.nombre],["Correo",r=>r.correo],["WhatsApp",r=>r.whatsapp],["País",r=>r.pais],["Región",r=>r.region],["Ciudad",r=>r.ciudad],
+  ["Profesión",r=>r.perfil],["Profesión (otro)",r=>r.perfil_otro],["Nivel BIM",r=>r.nivel_bim],["Talleres",r=>(r.servicios||[]).join("; ")],["Categorías",r=>[...new Set((r.servicios||[]).map(s=>CATEGORIA_DE[s]||"Otros"))].join("; ")],["Otros talleres",r=>r.servicios_otro],
+  ["Modalidad",r=>r.modalidad],["Días",r=>(r.dias||[]).join("; ")],["Turnos",r=>(r.turnos||[]).join("; ")],["Cómo se enteró",r=>r.como_se_entero],["Acepta bases",r=>r.acepta_bases?"Sí":"No"],["Acepta novedades",r=>r.acepta_novedades?"Sí":"No"],["Origen (UTM)",r=>r.origen]];
 // Evita que Excel interprete celdas que empiezan con = + - @ como fórmulas
 const safe = v => { v = String(v ?? ""); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
 function download(name, mime, content){
