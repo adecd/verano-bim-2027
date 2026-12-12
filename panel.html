@@ -4,240 +4,357 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel · Verano BIM + IA 2027</title>
+<title>Dashboard · Verano BIM + IA 2027</title>
+<link rel="icon" href="ecd-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{--ink:#111;--muted:#5b5b5b;--line:#e3e3e3;--bg:#f5f5f4;--card:#fff;--accent:#1f7ae0;--err:#b3261e}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
-  header{background:var(--ink);color:#fff;padding:18px 20px}
-  header .wrap{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-  header h1{font-size:20px;margin:0}
-  header .tag{color:#7cc0ff;font-weight:700}
-  main{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-  #login{max-width:380px;margin:60px auto}
-  #login h2{margin:0 0 12px;font-size:18px}
-  input[type=password],input[type=search]{width:100%;font:inherit;padding:10px 12px;border:1px solid #cfcfcf;border-radius:8px}
-  button{font:inherit;font-weight:600;padding:10px 14px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
-  button.sec{background:#fff;color:var(--ink);border:1px solid #cfcfcf}
-  .err{color:var(--err);margin-top:10px;min-height:1.2em}
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
-  .kpi .v{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}
-  .kpi .l{color:var(--muted);font-size:14px}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
-  @media (max-width:820px){.grid{grid-template-columns:1fr}}
-  h3{margin:0 0 12px;font-size:16px}
-  .bar{display:grid;grid-template-columns:minmax(120px,38%) 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
-  .bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .bar .t{background:#f1efed;border-radius:4px;height:16px}
-  .bar .f{background:var(--accent);height:16px;border-radius:4px;min-width:2px}
-  .bar .c{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
-  .empty{color:var(--muted);font-size:14px}
-  .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-  .tools input{flex:1;min-width:200px}
-  .tbl{overflow:auto;max-height:70vh}
-  table{border-collapse:collapse;width:100%;font-size:13px}
-  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
-  th{position:sticky;top:0;background:#fafafa;font-weight:600;white-space:nowrap}
-  td.s{max-width:280px}
-  .pill{display:inline-block;background:#e6f2ff;border:1px solid #a9d1ff;border-radius:999px;padding:1px 8px;margin:1px;font-size:12px}
-  .muted{color:var(--muted);font-size:13px}
+:root{--bg:#eef3f8;--card:#fff;--ink:#0d1b2a;--muted:#5f6b7a;--line:#e1e7ef;--acc:#299bfd;--navy:#05213f;--soft:#e3f2ff;--err:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif}
+header{background:var(--navy);color:#fff}
+header .w{max-width:1320px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+header img{height:34px;width:auto;display:block}
+header .vl{height:42px}
+header .ttl{font:800 18px Archivo,sans-serif;margin-right:auto}
+header .ttl small{display:block;font:500 12px Inter;color:#9fc4e8}
+.hb{display:flex;gap:8px;align-items:center}
+.hb span{color:#9fc4e8;font-size:13px}
+button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:10px;border:0;cursor:pointer}
+.pri{background:var(--acc);color:var(--navy)}
+.ghost{background:rgba(255,255,255,.1);color:#fff}
+.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+main{max-width:1320px;margin:0 auto;padding:18px 20px 50px}
+#login{max-width:380px;margin:70px auto;background:var(--card);border-radius:16px;padding:24px;box-shadow:0 10px 40px rgba(5,33,63,.12)}
+#login h2{font:800 22px Archivo,sans-serif;margin:0 0 14px}
+input,select{font:inherit;font-size:15px;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+#login input{width:100%}
+.err{color:var(--err);margin-top:10px;min-height:1.2em;font-size:14px}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line);margin-bottom:16px}
+.filters label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.filters .note{margin-left:auto;font-size:13px;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+@media(min-width:1100px){.kpis{grid-template-columns:repeat(8,minmax(0,1fr))}.kpi .v{font-size:28px}}
+.kpi{background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.kpi .v{font:800 32px/1.1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.kpi.hi{background:var(--navy);color:#fff;border-color:var(--navy)}.kpi.hi .l{color:#9fc4e8}.kpi.hi .v{color:var(--acc)}
+h2.sec-t{font:800 20px Archivo,sans-serif;margin:26px 0 10px;display:flex;align-items:baseline;gap:10px}
+h2.sec-t small{font:500 13px Inter;color:var(--muted)}
+.g{display:grid;gap:14px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.c h3{margin:0 0 4px;font:600 15px Inter}
+.c .s{color:var(--muted);font-size:12px;margin:0 0 12px}
+.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+@media(max-width:1000px){.s4{grid-column:span 6}.s5,.s6,.s7,.s8{grid-column:span 12}}
+@media(max-width:620px){.s4{grid-column:span 12}}
+.bar{display:grid;grid-template-columns:minmax(90px,42%) 1fr 64px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bar .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .t{background:#eef2f7;border-radius:4px;height:14px;overflow:hidden}
+.bar .f{display:block;height:100%;border-radius:4px;background:var(--acc)}
+.bar .v{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.scroll-y{max-height:460px;overflow:auto;padding-right:4px}
+.empty{color:var(--muted);font-size:13px;padding:10px 0}
+.donut{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.donut svg{flex:none}
+.leg{display:grid;gap:5px;font-size:13px;flex:1;min-width:140px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.leg b{float:right;font-weight:600;color:var(--muted);margin-left:8px}
+.vbars{display:flex;align-items:flex-end;gap:8px;height:170px;padding-top:10px}
+.vbars div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:12px;color:var(--muted);gap:4px;text-align:center}
+.vbars span.col{width:100%;max-width:46px;background:var(--acc);border-radius:6px 6px 2px 2px;min-height:2px}
+.vbars b{color:var(--ink);font-variant-numeric:tabular-nums}
+.heat{display:grid;grid-template-columns:110px repeat(3,minmax(0,1fr));gap:6px;font-size:13px}
+.heat div{padding:10px 6px;border-radius:8px;text-align:center}
+.heat .h{color:var(--muted);background:none;padding:4px}
+.heat .r{text-align:left;color:var(--muted);background:none;align-self:center}
+.trend svg{width:100%;height:160px;display:block}
+.pill{display:inline-block;background:var(--soft);color:#0f6fc2;border-radius:999px;padding:1px 8px;margin:1px;font-size:12px}
+.tbl{overflow:auto;max-height:70vh}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{position:sticky;top:0;background:#f7f9fc;font-weight:600;white-space:nowrap}
+td.w{min-width:220px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tools input{flex:1;min-width:200px}
+.muted{color:var(--muted);font-size:13px}
+.prop{border-left:3px solid var(--acc);padding:6px 10px;margin:8px 0;background:#f7fbff;border-radius:0 8px 8px 0}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1 style="display:flex;align-items:center;gap:14px"><img src="ecd-logo.png" alt="ECD" style="height:30px"><span><span class="tag">VERANO BIM + IA 2027</span> · Panel de inscripciones</span></h1>
-  <div id="hdr" hidden><span class="muted" id="upd" style="color:#bbb"></span>
-    <button class="sec" id="reload">Actualizar</button> <button class="sec" id="logout">Salir</button></div>
+<header><div class="w">
+  <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener"><img src="ecd-logo.png" alt="Escuela de Construcción Digital"></a>
+  <img class="vl" src="verano-logo.png" alt="Verano BIM + IA 2027">
+  <div class="ttl">Dashboard de inscripciones<small>Investigación de mercado · Sorteo del 23 de diciembre</small></div>
+  <div class="hb" id="hdr" hidden><span id="upd"></span><button class="ghost" id="reload">Actualizar</button><button class="ghost" id="logout">Salir</button></div>
 </div></header>
 
 <main>
-  <form id="login" class="card">
-    <h2>Acceso privado</h2>
-    <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password" required>
-    <div style="margin-top:12px"><button type="submit" style="width:100%">Entrar</button></div>
-    <div class="err" id="lerr"></div>
-  </form>
+<form id="login">
+  <h2>Acceso privado</h2>
+  <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password" required>
+  <div style="margin-top:12px"><button class="pri" type="submit" style="width:100%">Entrar</button></div>
+  <div class="err" id="lerr"></div>
+</form>
 
-  <div id="app" hidden>
-    <div class="kpis">
-      <div class="card kpi"><div class="v" id="k_total">0</div><div class="l">Inscritos</div></div>
-      <div class="card kpi"><div class="v" id="k_hoy">0</div><div class="l">Últimas 24 horas</div></div>
-      <div class="card kpi"><div class="v" id="k_semana">0</div><div class="l">Últimos 7 días</div></div>
-      <div class="card kpi"><div class="v" id="k_wa">0%</div><div class="l">Dejaron WhatsApp</div></div>
-      <div class="card kpi"><div class="v" id="k_nov">0%</div><div class="l">Aceptan novedades</div></div>
-      <div class="card kpi"><div class="v" id="k_prom">0</div><div class="l">Talleres elegidos por persona (promedio)</div></div>
-    </div>
-
-    <div class="grid">
-      <div class="card"><h3>Categorías más pedidas</h3><div class="muted" style="margin:-6px 0 8px">Personas que eligieron al menos un taller de la categoría</div><div id="c_cat"></div></div>
-      <div class="card"><h3>Modalidad</h3><div id="c_modal"></div><h3 style="margin-top:18px">Días</h3><div id="c_dias"></div><h3 style="margin-top:18px">Turno</h3><div id="c_turnos"></div></div>
-    </div>
-    <div class="grid">
-      <div class="card"><h3>Top 3 favoritos</h3><div class="muted" style="margin:-6px 0 8px">Puntaje: 1.º = 3, 2.º = 2, 3.º = 1</div><div id="c_top"></div></div>
-      <div class="card"><h3>Talleres más pedidos</h3><div id="c_serv" style="max-height:520px;overflow:auto"></div></div>
-    </div>
-    <div class="card" style="margin-bottom:14px"><h3>Talleres propuestos por el público</h3><div id="c_prop"></div></div>
-    <div class="grid">
-      <div class="card"><h3>Rango de edad</h3><div id="c_edad"></div></div>
-      <div class="card"><h3>Dónde trabajan</h3><div id="c_sit"></div></div>
-      <div class="card"><h3>Años de experiencia</h3><div id="c_exp"></div></div>
-      <div class="card"><h3>Uso de IA en el trabajo</h3><div id="c_ia"></div></div>
-      <div class="card"><h3>Programas que usan</h3><div id="c_soft"></div></div>
-      <div class="card"><h3>Quién paga su capacitación</h3><div id="c_paga"></div></div>
-      <div class="card"><h3>Inversión por taller de 4 horas</h3><div id="c_pres"></div></div>
-      <div class="card"><h3>Interés en capacitar a su empresa</h3><div id="c_corp"></div><div id="c_emp" class="muted" style="margin-top:8px"></div></div>
-    </div>
-
-    <div class="grid">
-      <div class="card"><h3>Profesión</h3><div id="c_perfil"></div></div>
-      <div class="card"><h3>Nivel BIM</h3><div id="c_nivel"></div></div>
-      <div class="card"><h3>País</h3><div id="c_pais"></div></div>
-      <div class="card"><h3>Cómo se enteraron</h3><div id="c_fuente"></div></div>
-      <div class="card"><h3>Región / departamento</h3><div id="c_region"></div></div>
-      <div class="card"><h3>Inscripciones por día</h3><div id="c_dia"></div></div>
-    </div>
-
-    <div class="card">
-      <h3>Inscritos</h3>
-      <div class="tools">
-        <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, taller…">
-        <button id="csv">Descargar CSV</button>
-        <button id="xls" class="sec">Descargar Excel</button>
-      </div>
-      <div class="muted" id="cnt" style="margin-bottom:8px"></div>
-      <div class="tbl"><table>
-        <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Edad</th><th>Ubicación</th><th>Profesión</th><th>Nivel</th><th>Talleres</th><th>Modalidad</th><th>Días</th><th>Turnos</th><th>Fuente</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table></div>
-    </div>
+<div id="app" hidden>
+  <div class="filters">
+    <label>País<select id="f_pais"></select></label>
+    <label>Modalidad<select id="f_mod"></select></label>
+    <label>Edad<select id="f_edad"></select></label>
+    <label>Profesión<select id="f_perfil"></select></label>
+    <button class="sec" id="f_clear" type="button" style="align-self:flex-end">Limpiar filtros</button>
+    <span class="note" id="f_note"></span>
   </div>
+
+  <div class="kpis">
+    <div class="kpi hi"><div class="v" id="k_total">0</div><div class="l">Inscritos</div></div>
+    <div class="kpi"><div class="v" id="k_hoy">0</div><div class="l">Últimas 24 horas</div></div>
+    <div class="kpi"><div class="v" id="k_sem">0</div><div class="l">Últimos 7 días</div></div>
+    <div class="kpi"><div class="v" id="k_votos">0</div><div class="l">Votos a talleres</div></div>
+    <div class="kpi"><div class="v" id="k_prom">0</div><div class="l">Talleres por persona</div></div>
+    <div class="kpi"><div class="v" id="k_aqp">0%</div><div class="l">Prefieren presencial en Arequipa</div></div>
+    <div class="kpi"><div class="v" id="k_corp">0</div><div class="l">Quieren capacitar a su empresa</div></div>
+    <div class="kpi"><div class="v" id="k_prop">0</div><div class="l">Talleres propuestos</div></div>
+  </div>
+
+  <h2 class="sec-t">Demanda de talleres <small>qué quiere aprender la gente</small></h2>
+  <div class="g">
+    <div class="c s5"><h3>Categorías</h3><p class="s">Personas que votaron al menos un taller de la categoría</p><div id="c_cat"></div></div>
+    <div class="c s7"><h3>Ranking de talleres</h3><p class="s">Votos por taller, color según categoría</p><div id="c_serv" class="scroll-y"></div></div>
+    <div class="c s6"><h3>Top 3 favoritos</h3><p class="s">Puntaje ponderado: 1.º = 3, 2.º = 2, 3.º = 1</p><div id="c_top"></div></div>
+    <div class="c s6"><h3>Talleres propuestos por el público</h3><p class="s">Ideas nuevas y posibles instructores</p><div id="c_prop" class="scroll-y" style="max-height:380px"></div></div>
+  </div>
+
+  <h2 class="sec-t">Horarios y modalidad <small>cómo programar los talleres</small></h2>
+  <div class="g">
+    <div class="c s4"><h3>Modalidad</h3><p class="s">Preferencia de cada persona</p><div id="c_mod"></div></div>
+    <div class="c s8"><h3>Mapa de disponibilidad</h3><p class="s">Personas disponibles en cada combinación de días y turno</p><div id="c_heat"></div></div>
+  </div>
+
+  <h2 class="sec-t">Audiencia <small>quiénes son</small></h2>
+  <div class="g">
+    <div class="c s6"><h3>Rango de edad</h3><div id="c_edad"></div></div>
+    <div class="c s6"><h3>Experiencia</h3><div id="c_exp"></div></div>
+    <div class="c s4"><h3>Profesión</h3><div id="c_perfil"></div></div>
+    <div class="c s4"><h3>Dónde trabajan</h3><div id="c_sit"></div></div>
+    <div class="c s4"><h3>Nivel BIM</h3><div id="c_nivel"></div></div>
+  </div>
+
+  <h2 class="sec-t">Mercado <small>herramientas, inversión y empresas</small></h2>
+  <div class="g">
+    <div class="c s4"><h3>Inversión por taller de 4 horas</h3><div id="c_pres"></div></div>
+    <div class="c s4"><h3>Quién paga su capacitación</h3><div id="c_paga"></div></div>
+    <div class="c s4"><h3>Uso de IA en el trabajo</h3><div id="c_ia"></div></div>
+    <div class="c s6"><h3>Programas que usan</h3><div id="c_soft"></div></div>
+    <div class="c s6"><h3>Capacitación corporativa</h3><p class="s">Interés en capacitar a su equipo y empresas mencionadas</p><div id="c_corp"></div><div id="c_emp" style="margin-top:10px"></div></div>
+  </div>
+
+  <h2 class="sec-t">Alcance <small>dónde están y cómo llegaron</small></h2>
+  <div class="g">
+    <div class="c s12 trend"><h3>Inscripciones por día</h3><p class="s">Hora de Lima</p><div id="c_dia"></div></div>
+    <div class="c s4"><h3>País</h3><div id="c_pais"></div></div>
+    <div class="c s4"><h3>Región o departamento</h3><div id="c_region" class="scroll-y" style="max-height:300px"></div></div>
+    <div class="c s4"><h3>Cómo se enteraron</h3><div id="c_fuente"></div></div>
+  </div>
+
+  <h2 class="sec-t">Inscritos <small id="cnt"></small></h2>
+  <div class="c">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, taller…">
+      <button class="pri" id="csv" type="button">Descargar CSV</button>
+      <button class="sec" id="xls" type="button">Descargar Excel</button>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Fecha</th><th>Nombre</th><th>Correo</th><th>WhatsApp</th><th>Edad</th><th>Ubicación</th><th>Profesión</th><th>Modalidad</th><th>Talleres</th><th>Top 3</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</div>
 </main>
 
 <script src="talleres.js"></script>
 <script>
+{
 const SUPABASE_URL = "https://cbmogqpecpifpcgaqass.supabase.co";
 const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // pública; los datos solo salen con la clave del panel
 const RPC = SUPABASE_URL + "/rest/v1/rpc/verano_bim_2027_resultados";
 const KEY = "vb27_panel";
-let DATA = [];
+const CATS = window.TALLERES.map(c => c.cat), CAT_OF = window.CATEGORIA_DE;
+const PAL = ["#299bfd","#05213f","#f2a33a","#2fb38a","#8b5cf6","#e4572e","#00a6c7","#c2185b","#6b8e23","#7a8699"];
+const CCOL = Object.fromEntries(CATS.map((c, i) => [c, PAL[i]]));
+let ALL = [], D = [];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = d => new Date(d).toLocaleString("es-PE", {timeZone:"America/Lima", dateStyle:"short", timeStyle:"short"});
 const dayKey = d => new Date(d).toLocaleDateString("en-CA", {timeZone:"America/Lima"});
+const pct = (n, t) => t ? Math.round(n / t * 100) + "%" : "0%";
 
 async function load(clave){
-  const r = await fetch(RPC, {method:"POST", headers:{"apikey":SUPABASE_KEY,"Content-Type":"application/json"}, body:JSON.stringify({clave})});
+  const r = await fetch(RPC, {method:"POST", headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"}, body:JSON.stringify({clave})});
   if (!r.ok) { const t = await r.text(); throw new Error(t.includes("clave incorrecta") ? "Clave incorrecta." : "No se pudo cargar los datos."); }
   return r.json();
 }
-
 async function enter(clave){
   $("lerr").textContent = "";
   try {
-    DATA = await load(clave);
-    sessionStorage.setItem(KEY, clave);
+    ALL = await load(clave);
+    try { sessionStorage.setItem(KEY, clave); } catch(e) {}
     $("login").hidden = true; $("app").hidden = false; $("hdr").hidden = false;
-    render();
-  } catch(e){ sessionStorage.removeItem(KEY); $("login").hidden = false; $("lerr").textContent = e.message; }
+    $("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-PE",{timeZone:"America/Lima",timeStyle:"short"});
+    fillFilters(); apply();
+  } catch(e){ try { sessionStorage.removeItem(KEY); } catch(_) {} $("login").hidden = false; $("lerr").textContent = e.message; }
 }
 
-function count(values){
-  const m = new Map();
-  for (const v of values) if (v) m.set(v, (m.get(v)||0)+1);
-  return [...m.entries()].sort((a,b)=>b[1]-a[1]);
+const FILTERS = [["f_pais","pais"],["f_mod","modalidad"],["f_edad","edad"],["f_perfil","perfil"]];
+function fillFilters(){
+  FILTERS.forEach(([id, k]) => {
+    const cur = $(id).value, vals = [...new Set(ALL.map(r => r[k]).filter(Boolean))].sort();
+    $(id).innerHTML = `<option value="">Todos</option>` + vals.map(v => `<option${v===cur?" selected":""}>${esc(v)}</option>`).join("");
+  });
 }
-function bars(el, entries, total){
-  if (!entries.length){ $(el).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
-  const max = Math.max(...entries.map(e=>e[1]));
-  $(el).innerHTML = entries.map(([k,n]) =>
-    `<div class="bar" title="${esc(k)}: ${n}"><span class="n">${esc(k)}</span><span class="t"><span class="f" style="display:block;width:${(n/max*100).toFixed(1)}%"></span></span><span class="c">${n}${total?` · ${Math.round(n/total*100)}%`:""}</span></div>`).join("");
+function apply(){
+  D = ALL.filter(r => FILTERS.every(([id, k]) => !$(id).value || r[k] === $(id).value));
+  $("f_note").textContent = D.length === ALL.length ? `${ALL.length} inscritos` : `Mostrando ${D.length} de ${ALL.length} inscritos`;
+  render();
+}
+FILTERS.forEach(([id]) => $(id).addEventListener("change", apply));
+$("f_clear").onclick = () => { FILTERS.forEach(([id]) => $(id).value = ""); apply(); };
+
+function count(values, order){
+  const m = new Map(); for (const v of values) if (v) m.set(v, (m.get(v)||0) + 1);
+  const e = [...m.entries()];
+  return order ? e.sort((a,b) => order.indexOf(a[0]) - order.indexOf(b[0])) : e.sort((a,b) => b[1] - a[1]);
+}
+function bars(id, entries, total, colorOf){
+  if (!entries.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  const max = Math.max(...entries.map(e => e[1]));
+  $(id).innerHTML = entries.map(([k, n]) => `<div class="bar" title="${esc(k)}: ${n}"><span class="n">${esc(k)}</span><span class="t"><span class="f" style="width:${(n/max*100).toFixed(1)}%;background:${colorOf ? colorOf(k) : "var(--acc)"}"></span></span><span class="v">${n}${total ? " · " + pct(n, total) : ""}</span></div>`).join("");
+}
+function donut(id, entries){
+  if (!entries.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  const T = entries.reduce((a, e) => a + e[1], 0), R = 52, C = 2 * Math.PI * R; let off = 0;
+  const arcs = entries.map(([k, n], i) => { const L = n / T * C, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${PAL[i % PAL.length]}" stroke-width="22" stroke-dasharray="${L} ${C - L}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${n}</title></circle>`; off += L; return s; }).join("");
+  $(id).innerHTML = `<div class="donut"><svg width="140" height="140" viewBox="0 0 140 140" role="img">${arcs}<text x="70" y="68" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="24" fill="#0d1b2a">${T}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#5f6b7a">respuestas</text></svg>
+    <div class="leg">${entries.map(([k, n], i) => `<div><i style="background:${PAL[i % PAL.length]}"></i>${esc(k)}<b>${n} · ${pct(n, T)}</b></div>`).join("")}</div></div>`;
+}
+function vbars(id, entries){
+  if (!entries.some(e => e[1])) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  const max = Math.max(...entries.map(e => e[1]));
+  $(id).innerHTML = `<div class="vbars">${entries.map(([k, n]) => `<div><b>${n}</b><span class="col" style="height:${(n/max*100).toFixed(1)}%"></span>${esc(k)}</div>`).join("")}</div>`;
+}
+function heat(id){
+  const DAYS = ["Lunes a viernes","Sábados","Domingos"], TURN = ["Mañana","Tarde","Noche"];
+  const cell = (d, t) => D.filter(r => (r.dias||[]).includes(d) && (r.turnos||[]).includes(t)).length;
+  const M = DAYS.map(d => TURN.map(t => cell(d, t))), max = Math.max(1, ...M.flat());
+  $(id).innerHTML = `<div class="heat"><div class="h"></div>${["Mañana · 8:30","Tarde · 14:00","Noche · 18:30"].map(t => `<div class="h">${t}</div>`).join("")}
+    ${DAYS.map((d, i) => `<div class="r">${d}</div>${M[i].map(n => { const a = n / max; return `<div style="background:rgba(41,155,253,${(.08 + a * .85).toFixed(2)});color:#0d1b2a;font-weight:${a > .55 ? 700 : 500}">${n}<br><small>${pct(n, D.length)}</small></div>`; }).join("")}`).join("")}</div>`;
+}
+function trend(id){
+  const m = new Map(); D.forEach(r => { const k = dayKey(r.creado_en); m.set(k, (m.get(k)||0) + 1); });
+  const keys = [...m.keys()].sort();
+  if (!keys.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  const days = []; for (let d = new Date(keys[0] + "T12:00:00"); dayKey(d) <= keys[keys.length-1] && days.length < 400; d.setDate(d.getDate() + 1)) days.push(dayKey(d));
+  const vals = days.map(k => m.get(k) || 0), W = $(id).clientWidth || 800, H = 160, P = 28, max = Math.max(1, ...vals);
+  const x = i => days.length === 1 ? W / 2 : P + i * (W - 2 * P) / (days.length - 1), y = v => H - 24 - v / max * (H - 44);
+  const pts = vals.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const step = Math.ceil(days.length / 10);
+  $(id).innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img">
+    <polygon points="${x(0)},${H-24} ${pts} ${x(vals.length-1)},${H-24}" fill="rgba(41,155,253,.15)"/>
+    <polyline points="${pts}" fill="none" stroke="#299bfd" stroke-width="2.5"/>
+    ${vals.map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="#05213f"><title>${days[i]}: ${v}</title></circle>${v ? `<text x="${x(i)}" y="${y(v) - 8}" text-anchor="middle" font-size="11" fill="#0d1b2a">${v}</text>` : ""}`).join("")}
+    ${days.map((d, i) => i % step ? "" : `<text x="${x(i)}" y="${H - 6}" text-anchor="middle" font-size="11" fill="#5f6b7a">${d.slice(8)}/${d.slice(5,7)}</text>`).join("")}</svg>`;
 }
 
 function render(){
-  const D = DATA, T = D.length, now = Date.now();
+  const T = D.length, now = Date.now(), votes = D.flatMap(r => r.servicios || []);
   $("k_total").textContent = T;
   $("k_hoy").textContent = D.filter(r => now - new Date(r.creado_en) < 864e5).length;
-  $("k_semana").textContent = D.filter(r => now - new Date(r.creado_en) < 7*864e5).length;
-  $("k_wa").textContent = T ? Math.round(D.filter(r=>r.whatsapp).length/T*100)+"%" : "0%";
-  $("k_nov").textContent = T ? Math.round(D.filter(r=>r.acepta_novedades).length/T*100)+"%" : "0%";
-  $("upd").textContent = "Actualizado " + new Date().toLocaleTimeString("es-PE",{timeZone:"America/Lima",timeStyle:"short"});
+  $("k_sem").textContent = D.filter(r => now - new Date(r.creado_en) < 7 * 864e5).length;
+  $("k_votos").textContent = votes.length;
+  $("k_prom").textContent = T ? (votes.length / T).toFixed(1) : "0";
+  $("k_aqp").textContent = pct(D.filter(r => (r.modalidad||"").startsWith("Presencial")).length, T);
+  $("k_corp").textContent = D.filter(r => r.interes_corporativo === "Sí").length;
+  $("k_prop").textContent = D.filter(r => r.propuesta_titulo).length;
 
-  $("k_prom").textContent = T ? (D.reduce((a,r)=>a+(r.servicios||[]).length,0)/T).toFixed(1) : "0";
-  bars("c_cat", count(D.flatMap(r=>[...new Set((r.servicios||[]).map(s=>CATEGORIA_DE[s]||"Otros"))])), T);
-  bars("c_serv", count(D.flatMap(r=>r.servicios||[])), T);
-  bars("c_dias", count(D.flatMap(r=>r.dias||[])), T);
-  { const m = new Map(); D.forEach(r => (r.top3||[]).forEach((t,k) => m.set(t, (m.get(t)||0) + 3 - k))); bars("c_top", [...m.entries()].sort((a,b)=>b[1]-a[1]).slice(0,20)); }
-  const PRES = ["Solo si es gratis","Hasta S/ 50","S/ 50 a 100","S/ 100 a 200","Más de S/ 200"], EDAD = ["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"], EXP = ["Menos de 2","2 a 5","6 a 10","Más de 10"];
-  const ordered = (arr, order) => count(arr).sort((a,b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-  bars("c_edad", ordered(D.map(r=>r.edad), EDAD), T);
-  bars("c_sit", count(D.map(r=>r.situacion)), T);
-  bars("c_exp", ordered(D.map(r=>r.experiencia), EXP), T);
-  bars("c_ia", count(D.map(r=>r.uso_ia)), T);
-  bars("c_soft", count(D.flatMap(r=>r.software||[])), T);
-  bars("c_paga", count(D.map(r=>r.quien_paga)), T);
-  bars("c_pres", ordered(D.map(r=>r.presupuesto), PRES), T);
-  bars("c_corp", count(D.map(r=>r.interes_corporativo)), T);
-  { const e = [...new Set(D.map(r=>r.empresa).filter(Boolean))]; $("c_emp").textContent = e.length ? "Empresas: " + e.join(", ") : ""; }
-  { const P = D.filter(r=>r.propuesta_titulo); $("c_prop").innerHTML = P.length ? P.map(r=>`<div style="margin:8px 0;font-size:14px"><b>${esc(r.propuesta_titulo)}</b>${r.propuesta_dicta==="Sí, puedo dictarlo"?' <span class="pill">Puede dictarlo</span>':""}<div class="muted">${esc(r.propuesta_detalle||"")} · ${esc(r.nombre)} (${esc(r.correo)})</div></div>`).join("") : '<div class="empty">Nadie ha propuesto talleres todavía</div>'; }
-  bars("c_turnos", count(D.flatMap(r=>r.turnos||[])), T);
-  bars("c_region", count(D.map(r=>r.region ? (r.pais && r.pais!=="Perú" ? r.region+" ("+r.pais+")" : r.region) : null)), T);
-  bars("c_perfil", count(D.map(r=>r.perfil==="Otro" && r.perfil_otro ? "Otro: "+r.perfil_otro : r.perfil)), T);
-  bars("c_nivel", count(D.map(r=>r.nivel_bim)), T);
-  bars("c_pais", count(D.map(r=>r.pais)), T);
-  bars("c_fuente", count(D.map(r=>r.como_se_entero)), T);
-  bars("c_modal", count(D.map(r=>r.modalidad)), T);
-  bars("c_dia", count(D.map(r=>dayKey(r.creado_en))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,14));
+  bars("c_cat", count(D.flatMap(r => [...new Set((r.servicios||[]).map(s => CAT_OF[s] || "Otros"))])), T, k => CCOL[k] || "#7a8699");
+  bars("c_serv", count(votes), T, k => CCOL[CAT_OF[k]] || "#7a8699");
+  { const m = new Map(); D.forEach(r => (r.top3||[]).forEach((t, k) => m.set(t, (m.get(t)||0) + 3 - k)));
+    bars("c_top", [...m.entries()].sort((a,b) => b[1] - a[1]).slice(0, 15), 0, k => CCOL[CAT_OF[k]] || "#7a8699"); }
+  { const P = D.filter(r => r.propuesta_titulo);
+    $("c_prop").innerHTML = P.length ? P.map(r => `<div class="prop"><b>${esc(r.propuesta_titulo)}</b>${r.propuesta_dicta === "Sí, puedo dictarlo" ? ' <span class="pill">Puede dictarlo</span>' : ""}<div class="muted">${esc(r.propuesta_detalle || "")}</div><div class="muted">${esc(r.nombre)} · ${esc(r.correo)}${r.whatsapp ? " · " + esc(r.whatsapp) : ""}</div></div>`).join("") : '<div class="empty">Nadie ha propuesto talleres todavía</div>'; }
+
+  donut("c_mod", count(D.map(r => r.modalidad)));
+  heat("c_heat");
+
+  vbars("c_edad", ["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"].map(k => [k, D.filter(r => r.edad === k).length]));
+  vbars("c_exp", ["Menos de 2","2 a 5","6 a 10","Más de 10"].map(k => [k + " años", D.filter(r => r.experiencia === k).length]));
+  donut("c_perfil", count(D.map(r => r.perfil)));
+  donut("c_sit", count(D.map(r => r.situacion)));
+  donut("c_nivel", count(D.map(r => r.nivel_bim), ["Ninguno","Básico","Intermedio","Avanzado"]));
+
+  bars("c_pres", count(D.map(r => r.presupuesto), ["Solo si es gratis","Hasta S/ 50","S/ 50 a 100","S/ 100 a 200","Más de S/ 200"]), T);
+  donut("c_paga", count(D.map(r => r.quien_paga)));
+  donut("c_ia", count(D.map(r => r.uso_ia), ["Nunca","A veces","Todos los días"]));
+  bars("c_soft", count(D.flatMap(r => r.software || [])), T);
+  bars("c_corp", count(D.map(r => r.interes_corporativo), ["Sí","Tal vez","No"]), T);
+  { const e = D.filter(r => r.empresa && ["Sí","Tal vez"].includes(r.interes_corporativo));
+    $("c_emp").innerHTML = e.length ? `<div class="muted" style="margin-bottom:4px">Empresas</div>` + e.map(r => `<span class="pill" title="${esc(r.nombre)} · ${esc(r.correo)}">${esc(r.empresa)}</span>`).join("") : ""; }
+
+  trend("c_dia");
+  bars("c_pais", count(D.map(r => r.pais)), T);
+  bars("c_region", count(D.map(r => r.region ? (r.pais && r.pais !== "Perú" ? `${r.region} (${r.pais})` : r.region) : null)), T);
+  bars("c_fuente", count(D.map(r => r.como_se_entero)), T);
   table();
 }
 
 function filtered(){
   const q = $("q").value.trim().toLowerCase();
-  if (!q) return DATA;
-  return DATA.filter(r => [r.nombre,r.correo,r.whatsapp,r.pais,r.ciudad,r.perfil,r.perfil_otro,r.nivel_bim,(r.servicios||[]).join(" "),r.servicios_otro,r.modalidad,(r.dias||[]).join(" "),(r.turnos||[]).join(" "),r.region,r.como_se_entero,r.comentarios].join(" ").toLowerCase().includes(q));
+  if (!q) return D;
+  return D.filter(r => [r.nombre,r.correo,r.whatsapp,r.pais,r.region,r.ciudad,r.perfil,r.edad,(r.servicios||[]).join(" "),r.propuesta_titulo,r.empresa,r.modalidad].join(" ").toLowerCase().includes(q));
 }
 function table(){
   const rows = filtered();
-  $("cnt").textContent = `${rows.length} de ${DATA.length} inscritos`;
-  $("rows").innerHTML = rows.map(r => `<tr>
-    <td style="white-space:nowrap">${fmt(r.creado_en)}</td><td>${esc(r.nombre)}</td><td>${esc(r.correo)}</td><td style="white-space:nowrap">${esc(r.whatsapp)}</td>
-    <td style="white-space:nowrap">${esc(r.edad)}</td><td>${esc([r.pais,r.region,r.ciudad].filter(Boolean).join(" / "))}</td><td>${esc(r.perfil==="Otro"&&r.perfil_otro?r.perfil_otro:r.perfil)}</td><td>${esc(r.nivel_bim)}</td>
-    <td class="s">${(r.servicios||[]).map(s=>`<span class="pill">${esc(s)}</span>`).join("")}${r.servicios_otro?`<div class="muted">${esc(r.servicios_otro)}</div>`:""}</td>
-    <td>${esc(r.modalidad)}</td><td>${esc((r.dias||[]).join(", "))}</td><td>${esc((r.turnos||[]).join(", "))}</td><td>${esc(r.como_se_entero)}</td></tr>`).join("");
+  $("cnt").textContent = `${rows.length} de ${ALL.length}`;
+  $("rows").innerHTML = rows.map(r => `<tr><td style="white-space:nowrap">${fmt(r.creado_en)}</td><td>${esc(r.nombre)}</td><td>${esc(r.correo)}</td><td style="white-space:nowrap">${esc(r.whatsapp)}</td><td style="white-space:nowrap">${esc(r.edad)}</td>
+    <td>${esc([r.pais, r.region, r.ciudad].filter(Boolean).join(" / "))}</td><td>${esc(r.perfil)}</td><td>${esc(r.modalidad)}</td>
+    <td class="w">${(r.servicios||[]).map(s => `<span class="pill">${esc(s)}</span>`).join("")}</td><td class="w">${(r.top3||[]).map((t, k) => `${k+1}. ${esc(t)}`).join("<br>")}</td></tr>`).join("");
 }
+$("q").addEventListener("input", table);
+addEventListener("resize", () => { if (D.length) trend("c_dia"); });
 
 const COLS = [["Fecha (Lima)",r=>fmt(r.creado_en)],["Nombre",r=>r.nombre],["Correo",r=>r.correo],["WhatsApp",r=>r.whatsapp],["Edad",r=>r.edad],["País",r=>r.pais],["Región",r=>r.region],["Ciudad",r=>r.ciudad],
-  ["Profesión",r=>r.perfil],["Profesión (otro)",r=>r.perfil_otro],["Nivel BIM",r=>r.nivel_bim],["Dónde trabaja",r=>r.situacion],["Experiencia",r=>r.experiencia],["Uso de IA",r=>r.uso_ia],["Programas",r=>(r.software||[]).join("; ")],["Quién paga",r=>r.quien_paga],["Inversión por taller",r=>r.presupuesto],["Interés corporativo",r=>r.interes_corporativo],["Empresa",r=>r.empresa],["Talleres",r=>(r.servicios||[]).join("; ")],["Categorías",r=>[...new Set((r.servicios||[]).map(s=>CATEGORIA_DE[s]||"Otros"))].join("; ")],["Top 3",r=>(r.top3||[]).map((t,k)=>(k+1)+". "+t).join("; ")],["Taller propuesto",r=>r.propuesta_titulo],["Detalle propuesta",r=>r.propuesta_detalle],["¿Lo dictaría?",r=>r.propuesta_dicta],
+  ["Profesión",r=>r.perfil],["Nivel BIM",r=>r.nivel_bim],["Dónde trabaja",r=>r.situacion],["Experiencia",r=>r.experiencia],["Uso de IA",r=>r.uso_ia],["Programas",r=>(r.software||[]).join("; ")],["Quién paga",r=>r.quien_paga],["Inversión por taller",r=>r.presupuesto],["Interés corporativo",r=>r.interes_corporativo],["Empresa",r=>r.empresa],
+  ["Talleres",r=>(r.servicios||[]).join("; ")],["Categorías",r=>[...new Set((r.servicios||[]).map(s=>CAT_OF[s]||"Otros"))].join("; ")],["Top 3",r=>(r.top3||[]).map((t,k)=>(k+1)+". "+t).join("; ")],["Taller propuesto",r=>r.propuesta_titulo],["Detalle propuesta",r=>r.propuesta_detalle],["¿Lo dictaría?",r=>r.propuesta_dicta],
   ["Modalidad",r=>r.modalidad],["Días",r=>(r.dias||[]).join("; ")],["Turnos",r=>(r.turnos||[]).join("; ")],["Cómo se enteró",r=>r.como_se_entero],["Acepta bases",r=>r.acepta_bases?"Sí":"No"],["Acepta novedades",r=>r.acepta_novedades?"Sí":"No"],["Origen (UTM)",r=>r.origen]];
 // Evita que Excel interprete celdas que empiezan con = + - @ como fórmulas
 const safe = v => { v = String(v ?? ""); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; };
 function download(name, mime, content){
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([content], {type:mime}));
-  a.download = name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
-const stamp = () => new Date().toLocaleDateString("en-CA",{timeZone:"America/Lima"});
+const stamp = () => new Date().toLocaleDateString("en-CA", {timeZone:"America/Lima"});
 $("csv").onclick = () => {
-  const rows = filtered();
-  const csv = [COLS.map(c=>c[0]), ...rows.map(r=>COLS.map(c=>safe(c[1](r))))]
+  const csv = [COLS.map(c => c[0]), ...filtered().map(r => COLS.map(c => safe(c[1](r))))]
     .map(row => row.map(v => `"${String(v).replace(/"/g,'""')}"`).join(",")).join("\r\n");
   download(`verano-bim-2027-inscritos-${stamp()}.csv`, "text/csv;charset=utf-8", "\ufeff" + csv);
 };
 $("xls").onclick = () => {
-  const rows = filtered();
   const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"></head><body><table border="1">
-    <tr>${COLS.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr>
-    ${rows.map(r=>`<tr>${COLS.map(c=>`<td style="mso-number-format:'\\@'">${esc(safe(c[1](r)))}</td>`).join("")}</tr>`).join("")}
+    <tr>${COLS.map(c => `<th>${esc(c[0])}</th>`).join("")}</tr>
+    ${filtered().map(r => `<tr>${COLS.map(c => `<td style="mso-number-format:'\\@'">${esc(safe(c[1](r)))}</td>`).join("")}</tr>`).join("")}
   </table></body></html>`;
   download(`verano-bim-2027-inscritos-${stamp()}.xls`, "application/vnd.ms-excel;charset=utf-8", "\ufeff" + html);
 };
 
-$("q").addEventListener("input", table);
 $("login").addEventListener("submit", e => { e.preventDefault(); enter($("clave").value.trim()); });
-$("reload").onclick = () => enter(sessionStorage.getItem(KEY));
-$("logout").onclick = () => { sessionStorage.removeItem(KEY); DATA = []; location.reload(); };
-const saved = sessionStorage.getItem(KEY); if (saved) enter(saved);
+$("reload").onclick = () => { let c = ""; try { c = sessionStorage.getItem(KEY) || ""; } catch(e) {} enter(c); };
+$("logout").onclick = () => { try { sessionStorage.removeItem(KEY); } catch(e) {} location.reload(); };
+let saved = null; try { saved = sessionStorage.getItem(KEY); } catch(e) {}
+if (saved) enter(saved);
+}
 </script>
 </body>
 </html>

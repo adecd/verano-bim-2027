@@ -13,17 +13,17 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:#191c21;--card:light-dark(#fbfaf7,#20242a);--ink:light-dark(#16181b,#f1efea);--muted:light-dark(#5d6168,#a6abb3);--line:light-dark(#e2ded6,#363b43);--acc:#1f7ae0;--acct:light-dark(#1a6cc7,#7cc0ff);--acc2:light-dark(#e6f2ff,#16304d);--err:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--sky:#191c21;--card:light-dark(#fbfaf7,#20242a);--ink:light-dark(#16181b,#f1efea);--muted:light-dark(#5d6168,#a6abb3);--line:light-dark(#e2ded6,#363b43);--acc:#299bfd;--on:#05213f;--acct:light-dark(#0f6fc2,#6cc0ff);--acc2:light-dark(#e3f2ff,#14304d);--err:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#brand{position:fixed;left:20px;top:16px;color:#f1efea;font:800 14px/1.2 Archivo,sans-serif;z-index:2;pointer-events:none}
-#brand img{display:block;height:44px;width:auto;margin-bottom:6px}
-#brand b{color:#7cc0ff}
+#brand{position:fixed;left:20px;top:16px;z-index:4;display:block}
+#brand img{display:block;height:44px;width:auto}
 #where{position:fixed;left:20px;bottom:18px;color:#f1efea;z-index:2;pointer-events:none;max-width:min(46vw,560px)}
-#where .n{color:#7cc0ff;font:800 14px Archivo,sans-serif}
+#where img{display:block;width:min(300px,38vw);height:auto;margin-top:14px;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5))}
+#where .n{color:#6cc0ff;font:800 14px Archivo,sans-serif}
 #where .t{font:800 clamp(26px,3.4vw,46px)/1.05 Archivo,sans-serif;margin-top:4px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 #panel{position:fixed;z-index:3;right:20px;top:20px;bottom:20px;width:440px;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
 #bar{height:6px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
@@ -34,8 +34,7 @@ h1,h2{font-family:Archivo,sans-serif;font-weight:800;line-height:1.05;margin:0 0
 h1{font-size:clamp(32px,4vw,44px)}h2{font-size:28px}
 .k{color:var(--acct);font:700 14px Archivo,sans-serif;margin-bottom:6px}
 p{margin:0 0 12px}.mu{color:var(--muted);font-size:15px}
-.vlogo{display:block;width:100%;max-width:340px;background:#fff;border-radius:14px;padding:12px 16px;margin:0 0 16px}
-.gift{background:var(--acc);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;margin:14px 0}
+.gift{background:var(--acc);color:var(--on);border-radius:12px;padding:12px 14px;font-weight:600;margin:14px 0}
 label.q{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
 .req{color:var(--acct)}
 input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:light-dark(#fff,#15181c);color:var(--ink)}
@@ -44,17 +43,19 @@ textarea{resize:vertical;min-height:84px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;font-size:15px;background:light-dark(#fff,#15181c);user-select:none}
 .chip input{position:absolute;opacity:0;pointer-events:none}
-.chip:has(input:checked){background:var(--acc);border-color:var(--acc);color:#fff}
+.chip:has(input:checked){background:var(--acc);border-color:var(--acc);color:var(--on)}
 .chip:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .chip small{opacity:.75}
 .tl .chip{border-radius:12px;width:100%;justify-content:flex-start;text-align:left}
 .tl .chip::before{content:"";flex:none;width:18px;height:18px;border-radius:5px;border:2px solid currentColor;opacity:.5}
-.tl .chip:has(input:checked)::before{opacity:1;background:#fff;box-shadow:inset 0 0 0 3px var(--acc)}
+.tl .chip:has(input:checked)::before{opacity:1;background:var(--on);box-shadow:inset 0 0 0 3px var(--acc)}
 .tl{display:grid;gap:8px}
 .rank .chip{width:100%;border-radius:12px;justify-content:space-between}
 .rank .chip b{font:800 15px Archivo,sans-serif;min-width:22px;text-align:right}
 button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radius:12px;border:0;cursor:pointer}
-.pri{background:var(--acc);color:#fff}.pri:disabled{opacity:.6;cursor:wait}
+.pri{background:var(--acc);color:var(--on);font-weight:700}
+a.pri{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;width:100%;margin:6px 0}
+a.wa{background:#25d366;color:#06301a}.pri:disabled{opacity:.6;cursor:wait}
 .sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .lnk{background:none;color:var(--muted);padding:0 6px;text-decoration:underline}
 .err{color:var(--err);font-size:14px;min-height:1.3em;margin-top:8px}
@@ -69,7 +70,7 @@ button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radi
 .hp{position:absolute;left:-9999px}
 @media(max-width:900px){
   #panel{left:0;right:0;bottom:0;top:auto;width:auto;height:58vh;height:58dvh;border-radius:18px 18px 0 0}
-  #where{bottom:auto;top:44px;max-width:80vw}#where .t{font-size:24px}
+  #where{bottom:auto;top:72px;max-width:80vw}#where .t{font-size:24px}#where img{display:none}#brand img{height:34px}
   #body{padding:18px 18px 8px}#foot{padding:12px 18px 16px}
   h1{font-size:30px}h2{font-size:24px}
 }
@@ -78,8 +79,8 @@ button{font:600 16px Inter,sans-serif;min-height:46px;padding:0 20px;border-radi
 </head>
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
-<div id="brand"><img src="ecd-logo.png" alt="Escuela de Construcción Digital">VERANO <b>BIM + IA</b> 2027</div>
-<div id="where"><div class="n" id="wn"></div><div class="t" id="wt"></div></div>
+<a id="brand" href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener" title="Escuela de Construcción Digital"><img src="ecd-logo.png" alt="Escuela de Construcción Digital"></a>
+<div id="where"><div class="n" id="wn"></div><div class="t" id="wt"></div><img src="verano-logo.png" alt="Verano BIM + IA 2027"></div>
 
 <form id="panel" novalidate>
   <div id="bar"><i></i></div>
@@ -126,13 +127,13 @@ const picked = () => CATS.flatMap((c,i) => (S["cat"+i]||[]));
 // ---------- Pasos ----------
 const STEPS = [
   { scene:"site", where:["", "Vacaciones BIM + IA 2027"], html:() => `
-    <img class="vlogo" src="verano-logo.png" alt="Verano BIM + IA 2027">
-    <div class="k">Sorteo · 100 accesos</div>
+    <div class="k">Sorteo · 100 accesos · 23 de diciembre</div>
     <h1>Construye tu verano con BIM e IA</h1>
     <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
     <p class="mu">Una organización necesita orden y dominar sus herramientas digitales. Solo entonces la IA puede transformar sus procesos para siempre. Y para ser parte de ese cambio, los profesionales también tenemos que transformarnos.</p>
-    <div class="gift">Sorteamos 100 accesos a los talleres presenciales y virtuales del verano 2027.</div>
-    <p class="mu">Recorre la obra, cuéntanos qué quieres aprender y participa. Toma unos 3 minutos.</p>`, next:"Empezar" },
+    <div class="gift">Sorteamos 100 accesos a los talleres del verano 2027: presenciales en Arequipa y virtuales para el resto del país y del mundo. El sorteo es el 23 de diciembre.</div>
+    <p class="mu">Recorre la obra y vota por los talleres que quieres. Solo se dictarán los más votados y los presentaremos el 23 de diciembre. Toma unos 3 minutos.</p>
+    <p class="mu">Conoce más en <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener" style="color:var(--acct)">escuelaconstrucciondigital.com</a></p>`, next:"Empezar" },
   { scene:"site", where:["Paso 1", "Tus datos"], html:() => `
     <h2>¿A quién le avisamos si gana?</h2>
     ${field("nombre","Nombres y apellidos","text",1,'maxlength="120" autocomplete="name"')}
@@ -168,15 +169,15 @@ const STEPS = [
       document.querySelectorAll("input[name=interes_corporativo]").forEach(x => x.addEventListener("change", () => { S.interes_corporativo = x.value; r(); })); r(); } },
   { scene:"site", where:["Paso 4", "Tus horarios"], html:() => `
     <h2>¿Cuándo puedes?</h2>
-    <p class="mu">Cada taller dura 4 horas, con 15 minutos de descanso al medio. Hora de Perú.</p>
-    <label class="q">Modalidad <span class="req">*</span></label>${chips("modalidad",["Presencial","Virtual en vivo","Cualquiera"])}
+    <p class="mu">Los talleres presenciales son en Arequipa; si estás en otra ciudad, puedes tomarlos en virtual. Cada taller dura 4 horas, con 15 minutos de descanso al medio. Hora de Perú.</p>
+    <label class="q">Modalidad <span class="req">*</span></label>${chips("modalidad",["Presencial en Arequipa","Virtual en vivo","Cualquiera"])}
     <label class="q">Días <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
     <label class="q">Turno <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
     check(){ if (!S.modalidad) return "Elige una modalidad."; if (!(S.dias||[]).length) return "Marca al menos un día."; if (!(S.turnos||[]).length) return "Marca al menos un turno."; } },
   ...CATS.map((c, i) => ({ scene:i, where:[`Categoría ${i+1} de ${CATS.length}`, c.cat], html:() => `
     <div class="k">Categoría ${i+1} de ${CATS.length}</div>
     <h2>${esc(c.cat)}</h2>
-    <p class="mu">${esc(DESC[i])} Marca todo lo que te interese, o sigue si no es lo tuyo.</p>
+    <p class="mu">${esc(DESC[i])} Vota por todo lo que te interese, o sigue si no es lo tuyo.</p>
     <span class="cnt" id="cc">${picked().length} elegidos en total</span>
     <div class="tl">${c.items.map(t => `<label class="chip"><input type="checkbox" name="cat${i}" value="${esc(t)}"${(S["cat"+i]||[]).includes(t)?" checked":""}>${esc(t)}</label>`).join("")}</div>`,
     mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " elegidos en total"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
@@ -201,12 +202,12 @@ const STEPS = [
     <h2>¡Ya casi!</h2>
     <p class="mu">${picked().length ? `Elegiste ${picked().length} taller${picked().length>1?"es":""}.` : "No elegiste talleres, pero tu propuesta también cuenta."} Revisa las bases y envía tu participación.</p>
     <details class="bases"><summary>Ver bases del sorteo</summary><ol>
-      <li>Se sortean 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
+      <li>Se sortean 100 accesos a los talleres del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
+      <li>El sorteo es el 23 de diciembre. Ese mismo día se presentan los talleres oficiales; los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
+      <li>Solo se dictarán los talleres más votados. Participar o marcar un taller no garantiza que ese taller se dicte ni que puedas tomarlo.</li>
+      <li>Los talleres presenciales son en Arequipa. Si estás en otra ciudad, puedes participar en la modalidad virtual. El traslado corre por cuenta de cada participante.</li>
       <li>Una participación por persona. Si te inscribes dos veces con el mismo correo, solo cuenta la primera.</li>
-      <li>Inscripciones hasta el [fecha de cierre]. El sorteo es el [fecha del sorteo]; los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
-      <li>El acceso es personal e intransferible y no se canjea por dinero.</li>
-      <li>Los talleres presenciales son en [sede]. El traslado corre por cuenta de cada participante.</li>
-      <li>Si un ganador no responde en [N] días, el acceso pasa a la siguiente persona sorteada.</li></ol></details>
+      <li>El acceso es personal e intransferible y no se canjea por dinero.</li></ol></details>
     <label class="cons"><input type="checkbox" id="acepta_bases"${S.acepta_bases?" checked":""}><span>Acepto las bases del sorteo. <span class="req">*</span></span></label>
     <label class="cons"><input type="checkbox" id="acepta_datos"${S.acepta_datos?" checked":""}><span>Autorizo a la Escuela de Construcción Digital a usar mis datos para gestionar el sorteo y contactarme sobre el Verano BIM + IA 2027, según la Ley N.° 29733 de Protección de Datos Personales. <span class="req">*</span></span></label>
     <label class="cons"><input type="checkbox" id="acepta_novedades"${S.acepta_novedades?" checked":""}><span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>`,
@@ -214,10 +215,12 @@ const STEPS = [
       if (!S.acepta_bases) return "Para participar debes aceptar las bases."; if (!S.acepta_datos) return "Necesitamos tu autorización para usar tus datos."; },
     next:"Enviar mi participación", submit:true },
   { scene:"done", where:["", "¡Gracias!"], html:() => `
-    <img class="vlogo" src="verano-logo.png" alt="Verano BIM + IA 2027">
     <div class="k">Participación registrada</div>
     <h1>¡Ya estás en el sorteo!</h1>
-    <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. Te avisaremos por correo o WhatsApp si resultas ganador/a.</p>
+    <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. El 23 de diciembre presentamos los talleres más votados y hacemos el sorteo. Si ganas, te avisamos por correo o WhatsApp.</p>
+    <a class="pri wa" href="https://chat.whatsapp.com/JwvHO5y1zOrHKoNvSi3btr" target="_blank" rel="noopener">Únete al canal de WhatsApp</a>
+    <p class="mu" style="text-align:center">Únete al canal para enterarte más del Verano BIM + IA 2027.</p>
+    <a class="pri" href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener">Visita escuelaconstrucciondigital.com</a>
     ${LIVE ? "" : '<div class="demo">Vista previa: en esta página no se envían datos. En verano.comunidadecd.com la participación se guarda de verdad.</div>'}
     <p class="mu">Comparte el sorteo con tu equipo: verano.comunidadecd.com</p>`, final:true }
 ];
@@ -303,7 +306,7 @@ if (window.THREE) {
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left:-70, right:70, top:70, bottom:-70, far:160 }); sc.add(sun);
 
   const M = c => new T.MeshStandardMaterial({ color:c, roughness:.75, metalness:.05, flatShading:true });
-  const mats = { con:M(0xb9b4aa), dark:M(0x3a3f47), acc:M(0x3a9bf0), yel:M(0xf2b51d), wht:M(0xf1efea), cyan:M(0x3fc1d9), red:M(0xd9453f), blue:M(0x3f7ad9), grn:M(0x5aa469), skin:M(0xd9a27a),
+  const mats = { con:M(0xb9b4aa), dark:M(0x3a3f47), acc:M(0x299bfd), yel:M(0xf2b51d), wht:M(0xf1efea), cyan:M(0x3fc1d9), red:M(0xd9453f), blue:M(0x3f7ad9), grn:M(0x5aa469), skin:M(0xd9a27a),
     glass:new T.MeshStandardMaterial({ color:0x8fd3e8, transparent:true, opacity:.28, roughness:.1 }), line:new T.LineBasicMaterial({ color:0x6cb8ff, transparent:true, opacity:.7 }) };
   const mesh = (g, m, x=0, y=0, z=0, p) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; (p||sc).add(o); return o; };
   const box = (w, h, d, m, x, y, z, p) => mesh(new T.BoxGeometry(w, h, d), m, x, y + h/2, z, p);
