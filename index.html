@@ -18,7 +18,7 @@ html,body{height:100%}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #brand{position:fixed;left:20px;top:16px;color:#f1efea;font:800 14px/1.2 Archivo,sans-serif;z-index:2;pointer-events:none}
-#brand img{display:block;height:34px;width:auto;margin-bottom:6px}
+#brand img{display:block;height:44px;width:auto;margin-bottom:6px}
 #brand b{color:#8aa2ff}
 #where{position:fixed;left:20px;bottom:18px;color:#f1efea;z-index:2;pointer-events:none;max-width:min(46vw,560px)}
 #where .n{color:#8aa2ff;font:800 14px Archivo,sans-serif}
@@ -320,7 +320,7 @@ if (window.THREE) {
     g.visible = false; g.scale.y = .01; floors.push(g);
   }
   // Grúa torre central
-  const crane = new T.Group(); crane.position.set(-8, 0, -6); sc.add(crane);
+  const crane = new T.Group(); crane.position.set(-14, 0, 6); sc.add(crane);
   box(1, 34, 1, mats.yel, 0, 0, 0, crane);
   const jib = new T.Group(); jib.position.y = 34; crane.add(jib);
   box(22, .8, .8, mats.yel, 7, 0, 0, jib); box(6, .8, .8, mats.yel, -6, 0, 0, jib); box(2.5, 2, 1.6, mats.dark, -7.5, -2, 0, jib);
@@ -422,7 +422,7 @@ if (window.THREE) {
   const camPos = new T.Vector3(46, 34, 52), look = new T.Vector3(0, 6, 0), tPos = camPos.clone(), tLook = look.clone();
   cam.position.copy(camPos);
   go = (scene, i) => {
-    const built = Math.min(FL, Math.round(i / (STEPS.length - 1) * FL));
+    const built = Math.min(FL, 2 + Math.round(i / (STEPS.length - 1) * (FL - 2)));
     floors.forEach((f, k) => { f.userData.on = k < built; });
     if (typeof scene === "number") {
       const { g, a } = spots[scene], d = 24, b = a + .35;
