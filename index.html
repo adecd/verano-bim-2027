@@ -8,10 +8,12 @@
 <meta name="description" content="Participa en el sorteo de 100 accesos a los talleres presenciales y virtuales del Verano BIM + IA 2027 y cuéntanos qué quieres aprender.">
 <meta property="og:title" content="Verano BIM + IA 2027 · Sorteo de 100 accesos">
 <meta property="og:description" content="Recorre la obra, elige tus talleres y participa en el sorteo.">
+<meta property="og:image" content="https://verano.comunidadecd.com/verano-logo.png">
+<link rel="icon" href="ecd-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--sky:#191c21;--card:light-dark(#fbfaf7,#20242a);--ink:light-dark(#16181b,#f1efea);--muted:light-dark(#5d6168,#a6abb3);--line:light-dark(#e2ded6,#363b43);--acc:#002edf;--acct:light-dark(#002edf,#8aa2ff);--acc2:light-dark(#e8edff,#1b2547);--err:light-dark(#b3261e,#ff8a80)}
+:root{color-scheme:light dark;--sky:#191c21;--card:light-dark(#fbfaf7,#20242a);--ink:light-dark(#16181b,#f1efea);--muted:light-dark(#5d6168,#a6abb3);--line:light-dark(#e2ded6,#363b43);--acc:#1f7ae0;--acct:light-dark(#1a6cc7,#7cc0ff);--acc2:light-dark(#e6f2ff,#16304d);--err:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -19,9 +21,9 @@ body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.5 Inter,system-
 #scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #brand{position:fixed;left:20px;top:16px;color:#f1efea;font:800 14px/1.2 Archivo,sans-serif;z-index:2;pointer-events:none}
 #brand img{display:block;height:44px;width:auto;margin-bottom:6px}
-#brand b{color:#8aa2ff}
+#brand b{color:#7cc0ff}
 #where{position:fixed;left:20px;bottom:18px;color:#f1efea;z-index:2;pointer-events:none;max-width:min(46vw,560px)}
-#where .n{color:#8aa2ff;font:800 14px Archivo,sans-serif}
+#where .n{color:#7cc0ff;font:800 14px Archivo,sans-serif}
 #where .t{font:800 clamp(26px,3.4vw,46px)/1.05 Archivo,sans-serif;margin-top:4px;text-shadow:0 2px 18px rgba(0,0,0,.5)}
 #panel{position:fixed;z-index:3;right:20px;top:20px;bottom:20px;width:440px;background:var(--card);border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden}
 #bar{height:6px;background:var(--line)}#bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
@@ -32,6 +34,7 @@ h1,h2{font-family:Archivo,sans-serif;font-weight:800;line-height:1.05;margin:0 0
 h1{font-size:clamp(32px,4vw,44px)}h2{font-size:28px}
 .k{color:var(--acct);font:700 14px Archivo,sans-serif;margin-bottom:6px}
 p{margin:0 0 12px}.mu{color:var(--muted);font-size:15px}
+.vlogo{display:block;width:100%;max-width:340px;background:#fff;border-radius:14px;padding:12px 16px;margin:0 0 16px}
 .gift{background:var(--acc);color:#fff;border-radius:12px;padding:12px 14px;font-weight:600;margin:14px 0}
 label.q{display:block;font-weight:600;margin:14px 0 6px;font-size:15px}
 .req{color:var(--acct)}
@@ -123,6 +126,7 @@ const picked = () => CATS.flatMap((c,i) => (S["cat"+i]||[]));
 // ---------- Pasos ----------
 const STEPS = [
   { scene:"site", where:["", "Vacaciones BIM + IA 2027"], html:() => `
+    <img class="vlogo" src="verano-logo.png" alt="Verano BIM + IA 2027">
     <div class="k">Sorteo · 100 accesos</div>
     <h1>Construye tu verano con BIM e IA</h1>
     <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
@@ -210,6 +214,7 @@ const STEPS = [
       if (!S.acepta_bases) return "Para participar debes aceptar las bases."; if (!S.acepta_datos) return "Necesitamos tu autorización para usar tus datos."; },
     next:"Enviar mi participación", submit:true },
   { scene:"done", where:["", "¡Gracias!"], html:() => `
+    <img class="vlogo" src="verano-logo.png" alt="Verano BIM + IA 2027">
     <div class="k">Participación registrada</div>
     <h1>¡Ya estás en el sorteo!</h1>
     <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. Te avisaremos por correo o WhatsApp si resultas ganador/a.</p>
@@ -298,8 +303,8 @@ if (window.THREE) {
   sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left:-70, right:70, top:70, bottom:-70, far:160 }); sc.add(sun);
 
   const M = c => new T.MeshStandardMaterial({ color:c, roughness:.75, metalness:.05, flatShading:true });
-  const mats = { con:M(0xb9b4aa), dark:M(0x3a3f47), acc:M(0x1f45ff), yel:M(0xf2b51d), wht:M(0xf1efea), cyan:M(0x3fc1d9), red:M(0xd9453f), blue:M(0x3f7ad9), grn:M(0x5aa469), skin:M(0xd9a27a),
-    glass:new T.MeshStandardMaterial({ color:0x8fd3e8, transparent:true, opacity:.28, roughness:.1 }), line:new T.LineBasicMaterial({ color:0x4d6bff, transparent:true, opacity:.7 }) };
+  const mats = { con:M(0xb9b4aa), dark:M(0x3a3f47), acc:M(0x3a9bf0), yel:M(0xf2b51d), wht:M(0xf1efea), cyan:M(0x3fc1d9), red:M(0xd9453f), blue:M(0x3f7ad9), grn:M(0x5aa469), skin:M(0xd9a27a),
+    glass:new T.MeshStandardMaterial({ color:0x8fd3e8, transparent:true, opacity:.28, roughness:.1 }), line:new T.LineBasicMaterial({ color:0x6cb8ff, transparent:true, opacity:.7 }) };
   const mesh = (g, m, x=0, y=0, z=0, p) => { const o = new T.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; (p||sc).add(o); return o; };
   const box = (w, h, d, m, x, y, z, p) => mesh(new T.BoxGeometry(w, h, d), m, x, y + h/2, z, p);
   const cyl = (r1, r2, h, m, x, y, z, p, s=10) => mesh(new T.CylinderGeometry(r1, r2, h, s), m, x, y + h/2, z, p);
@@ -307,7 +312,7 @@ if (window.THREE) {
   // Suelo
   const g0 = new T.Mesh(new T.PlaneGeometry(400, 400), new T.MeshStandardMaterial({ color:0x24282e, roughness:1 }));
   g0.rotation.x = -Math.PI/2; g0.receiveShadow = true; sc.add(g0);
-  const grid = new T.GridHelper(200, 100, 0x26346b, 0x2e3238); grid.position.y = .01; sc.add(grid);
+  const grid = new T.GridHelper(200, 100, 0x24425e, 0x2e3238); grid.position.y = .01; sc.add(grid);
 
   // Torre central que crece con el avance
   const tower = new T.Group(); sc.add(tower);
@@ -344,7 +349,7 @@ if (window.THREE) {
     const lg = new T.BufferGeometry(), v = [];
     pts.forEach(([x1, y1]) => pts.forEach(([x2, y2]) => { if (x2 - x1 === 4) v.push(x1, y1, 0, x2, y2, 0); }));
     lg.setAttribute("position", new T.Float32BufferAttribute(v, 3)); g.add(new T.LineSegments(lg, mats.line));
-    const brain = mesh(new T.IcosahedronGeometry(1.6, 1), new T.MeshStandardMaterial({ color:0x4d6bff, wireframe:true }), 0, 9.5, 0, g);
+    const brain = mesh(new T.IcosahedronGeometry(1.6, 1), new T.MeshStandardMaterial({ color:0x6cb8ff, wireframe:true }), 0, 9.5, 0, g);
     anim.push(t => { nodes.forEach((n, k) => n.scale.setScalar(1 + .35 * Math.max(0, Math.sin(t*3 - k*.7)))); brain.rotation.y = t*.6; brain.rotation.x = t*.3; });
   }
   function VIG1(g){ // BIM + IA: edificio despiezado con instalaciones
@@ -400,7 +405,7 @@ if (window.THREE) {
     anim.push(t => { lead.rotation.y = t * .8; team.forEach((q, k) => q.position.y = .4 + Math.abs(Math.sin(t*2 + k)) * .25); });
   }
   function VIG8(g){ // Transformación: escalera de madurez
-    const st = []; const cs = [0x5b6068, 0x4f5f8c, 0x4358ad, 0x3350cc, 0x1f45ff, 0x002edf];
+    const st = []; const cs = [0x5b6068, 0x557089, 0x4f81a9, 0x4891c9, 0x3fa2e6, 0x3ab0f5];
     cs.forEach((c, k) => st.push(box(2, 1 + k*1.3, 4, M(c), -5 + k*2, .4, 0, g)));
     const fl = new T.Group(); fl.position.set(5, .4 + 7.5, 0); g.add(fl); box(.12, 3, .12, mats.wht, 0, 0, 0, fl); const flag = box(1.6, 1, .05, mats.acc, .8, 1.9, 0, fl);
     anim.push(t => { flag.scale.x = 1 + Math.sin(t*4) * .12; st.forEach((s, k) => s.scale.y = 1 + .04 * Math.sin(t*2 - k)); });
