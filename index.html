@@ -88,7 +88,7 @@ a.wa{background:#25d366;color:#06301a}.pri:disabled{opacity:.6;cursor:wait}
   <div id="foot">
     <button type="button" class="sec" id="back">Atrás</button>
     <span class="sp" id="stepn"></span>
-    <button type="submit" class="pri" id="next">Empezar</button>
+    <button type="submit" class="pri" id="next">Comenzar el recorrido</button>
   </div>
   <input class="hp" type="text" id="empresa_web" tabindex="-1" autocomplete="off" aria-hidden="true">
 </form>
@@ -102,16 +102,16 @@ const SUPABASE_KEY = "sb_publishable_5_zMOW4UrrpxP7-6WMSGiQ_CrOPNPhU"; // públi
 const LIVE = /(^|\.)comunidadecd\.com$|\.vercel\.app$/.test(location.hostname);
 const CATS = window.TALLERES;
 const DESC = [
-  "Asistentes, agentes y aplicaciones que trabajan contigo en la oficina y en la obra.",
-  "Modela, coordina, metra y documenta tus proyectos BIM con ayuda de la IA.",
-  "Planifica, controla y valoriza la obra con datos en tiempo real.",
-  "Alcance, cronograma, costos y riesgos del proyecto, potenciados con IA.",
-  "Contratos NEC4, colaborativos y la gestión del día a día contractual.",
-  "ISO 19650, BEP, EIR, CDE y todo lo que hace funcionar un proyecto BIM.",
-  "Diseño, cálculo e ingeniería de valor asistidos por inteligencia artificial.",
-  "Las habilidades que hacen crecer a las personas que construyen.",
-  "Lleva BIM, PMO e IA a toda tu organización.",
-  "Drones, nubes de puntos, gemelos digitales y lo que viene."
+  "Aprende a trabajar con asistentes, agentes y aplicaciones de IA para resolver tareas reales de ingeniería, tanto en la oficina como en la obra.",
+  "Lleva tus modelos BIM más lejos: automatiza tareas de modelado, coordinación, metrados y documentación con ayuda de la IA.",
+  "Conecta lo que ocurre en campo con tus datos. Mejora la planificación, el control y las valorizaciones de obra.",
+  "Toma mejores decisiones sobre alcance, plazos, costos y riesgos, incorporando IA a la gestión de tus proyectos.",
+  "Aprende a gestionar contratos, anticipar problemas y fortalecer la colaboración entre los equipos de proyecto.",
+  "Dominar el software es solo el comienzo. Aprende a organizar la información y gestionar proyectos BIM con procesos y estándares claros.",
+  "Explora nuevas formas de diseñar, calcular y evaluar soluciones de ingeniería con el apoyo de la IA.",
+  "La tecnología cambia, pero liderar sigue siendo una habilidad fundamental. Fortalece tu capacidad de comunicar, gestionar equipos y tomar decisiones.",
+  "Transforma la manera en que trabaja tu organización, conectando BIM, gestión de proyectos e inteligencia artificial.",
+  "Acércate a las tecnologías que están cambiando la forma de capturar, comprender y gestionar nuestras obras."
 ];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -127,17 +127,17 @@ const picked = () => CATS.flatMap((c,i) => (S["cat"+i]||[]));
 // ---------- Pasos ----------
 const STEPS = [
   { scene:"site", where:["", ""], html:() => `
-    <div class="k">Sorteo · 100 accesos · 23 de diciembre</div>
-    <h1>Construye tu verano con BIM e IA</h1>
-    <p>La construcción vive una transformación profunda hacia la automatización. Para que funcione, la digitalización y la estandarización tienen que ir de la mano.</p>
-    <p class="mu">Una organización necesita orden y dominar sus herramientas digitales. Solo entonces la IA puede transformar sus procesos para siempre. Y para ser parte de ese cambio, los profesionales también tenemos que transformarnos.</p>
-    <div class="gift">Sorteamos 100 accesos a los talleres del verano 2027: presenciales en Arequipa y virtuales para el resto del país y del mundo. El sorteo es el 23 de diciembre.</div>
-    <p class="mu">Recorre la obra y vota por los talleres que quieres. Solo se dictarán los más votados y los presentaremos el 23 de diciembre. Toma unos 3 minutos.</p>
-    <p class="mu">Conoce más en <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener" style="color:var(--acct)">escuelaconstrucciondigital.com</a></p>`, next:"Empezar" },
+    <div class="k">Sorteo de 100 accesos · 23 de diciembre</div>
+    <h1>Construye tu próximo nivel este verano</h1>
+    <p>La construcción está cambiando. Hoy no basta con saber utilizar un software: necesitamos digitalizar, gestionar y automatizar mejor nuestros proyectos.</p>
+    <p class="mu">BIM nos ayuda a organizar la información; la IA nos permite ir más allá. Este verano queremos que descubras cómo llevar ambas tecnologías a tu trabajo, desde la oficina técnica hasta la obra.</p>
+    <div class="gift">Sorteamos 100 accesos a los talleres del Verano BIM + IA 2027: presenciales en Arequipa y virtuales desde cualquier lugar. El sorteo será el 23 de diciembre.</div>
+    <p class="mu">Recorre esta obra virtual y elige lo que realmente quieres aprender. Los talleres más votados formarán parte de nuestra programación, que presentaremos el 23 de diciembre. Te tomará unos 3 minutos.</p>
+    <p class="mu">Conoce la Escuela de Construcción Digital en <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener" style="color:var(--acct)">escuelaconstrucciondigital.com</a></p>`, next:"Comenzar el recorrido" },
   { scene:"site", where:["Paso 1", "Tus datos"], html:() => `
-    <h2>¿A quién le avisamos si gana?</h2>
+    <h2>¿A quién contactamos si gana?</h2>
     ${field("nombre","Nombres y apellidos","text",1,'maxlength="120" autocomplete="name"')}
-    ${field("correo","Correo","email",1,'maxlength="160" autocomplete="email"')}
+    ${field("correo","Correo electrónico","email",1,'maxlength="160" autocomplete="email"')}
     ${field("whatsapp","WhatsApp (con código de país)","tel",1,'maxlength="30" placeholder="+51 999 999 999" autocomplete="tel"')}
     <div class="row"><div><label class="q" for="pais">País <span class="req">*</span></label>${sel("pais",PAISES)}</div>
     <div id="regw"></div></div>
@@ -146,45 +146,46 @@ const STEPS = [
       $("regw").innerHTML = pe ? `<label class="q" for="region">Departamento</label>${sel("region",DEPS)}` : `<label class="q" for="region">Región / estado</label><input id="region" type="text" maxlength="80" value="${esc(S.region||"")}">`; };
       $("pais").onchange = () => { S.region = ""; r(); }; r(); },
     check(){ if (!S.nombre || S.nombre.length < 2) return "Escribe tus nombres y apellidos.";
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.correo||"")) return "Revisa tu correo.";
-      if ((S.whatsapp||"").replace(/\D/g,"").length < 7) return "Escribe tu número de WhatsApp.";
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.correo||"")) return "Revisa que tu correo electrónico esté bien escrito.";
+      if ((S.whatsapp||"").replace(/\D/g,"").length < 7) return "Ingresa un número de WhatsApp válido.";
       if (!S.pais) return "Indica tu país."; } },
   { scene:"site", where:["Paso 2", "Tu perfil"], html:() => `
-    <h2>¿Cómo es tu día a día?</h2>
+    <h2>Conozcamos tu perfil profesional</h2>
     <label class="q">Rango de edad <span class="req">*</span></label>${chips("edad",["18 a 24","25 a 34","35 a 44","45 a 54","55 a 64","65 o más"])}
-    <label class="q">Profesión</label>${chips("perfil",["Arquitecto/a","Ingeniero/a civil","Ingeniero/a de instalaciones","Técnico/a o dibujante","Estudiante","Otro"])}
-    <label class="q">¿Dónde trabajas?</label>${chips("situacion",["Constructora","Consultora o proyectista","Sector público","Independiente","Estudio o docencia","Buscando empleo"])}
-    <label class="q">Años de experiencia</label>${chips("experiencia",["Menos de 2","2 a 5","6 a 10","Más de 10"])}
-    <label class="q">Tu nivel en BIM</label>${chips("nivel_bim",["Ninguno","Básico","Intermedio","Avanzado"])}
-    <label class="q">¿Cuánto usas la IA en tu trabajo?</label>${chips("uso_ia",["Nunca","A veces","Todos los días"])}`,
+    <label class="q">¿Cuál es tu profesión?</label>${chips("perfil",["Arquitecto/a","Ingeniero/a civil","Ingeniero/a de instalaciones","Técnico/a o dibujante","Estudiante","Otro"])}
+    <label class="q">¿En qué entorno trabajas actualmente?</label>${chips("situacion",["Constructora","Consultora o proyectista","Sector público","Independiente","Estudio o docencia","Buscando empleo"])}
+    <label class="q">¿Cuántos años de experiencia tienes?</label>${chips("experiencia",["Menos de 2","2 a 5","6 a 10","Más de 10"])}
+    <label class="q">¿Cómo describirías tu nivel en BIM?</label>${chips("nivel_bim",["Ninguno","Básico","Intermedio","Avanzado"])}
+    <label class="q">¿Con qué frecuencia utilizas IA en tu trabajo?</label>${chips("uso_ia",["Nunca","A veces","Todos los días"])}`,
     check(){ if (!S.edad) return "Indica tu rango de edad."; } },
   { scene:"site", where:["Paso 3", "Cómo te capacitas"], html:() => `
-    <h2>Tus herramientas y tu inversión</h2>
-    <label class="q">¿Qué programas usas?</label>${chips("software",["Revit","AutoCAD","Civil 3D","Navisworks","ACC / BIM 360","Dynamo","MS Project","Primavera P6","Power BI","Excel","ChatGPT","Claude","Otro"],1)}
-    <label class="q">¿Quién paga normalmente tu capacitación?</label>${chips("quien_paga",["Yo","Mi empresa","Entre los dos"])}
-    <label class="q">¿Cuánto invertirías en un taller de 4 horas?</label>${chips("presupuesto",[["Hasta S/ 50","US$ 15"],["S/ 50 a 100","US$ 15–30"],["S/ 100 a 200","US$ 30–55"],["Más de S/ 200","US$ 55+"],["Solo si es gratis"]])}
-    <label class="q">¿Te interesa capacitar a tu equipo o empresa?</label>${chips("interes_corporativo",["Sí","Tal vez","No"])}
+    <h2>Las herramientas de tu día a día</h2>
+    <label class="q">¿Qué herramientas digitales utilizas actualmente?</label>${chips("software",["Revit","AutoCAD","Civil 3D","Navisworks","ACC / BIM 360","Dynamo","MS Project","Primavera P6","Power BI","Excel","ChatGPT","Claude","Otro"],1)}
+    <label class="q">¿Quién financia habitualmente tu formación?</label>${chips("quien_paga",["Yo","Mi empresa","Entre los dos"])}
+    <label class="q">¿Cuánto estarías dispuesto a invertir en un taller de 4 horas?</label>${chips("presupuesto",[["Hasta S/ 50","US$ 15"],["S/ 50 a 100","US$ 15–30"],["S/ 100 a 200","US$ 30–55"],["Más de S/ 200","US$ 55+"],["Solo si es gratis"]])}
+    <label class="q">¿También te gustaría llevar esta formación a tu equipo o empresa?</label>${chips("interes_corporativo",["Sí","Tal vez","No"])}
     <div id="empw"></div>`,
-    mount(){ const r = () => { $("empw").innerHTML = ["Sí","Tal vez"].includes(S.interes_corporativo) ? field("empresa","Nombre de tu empresa","text",0,'maxlength="120" autocomplete="organization"') : ""; };
+    mount(){ const r = () => { $("empw").innerHTML = ["Sí","Tal vez"].includes(S.interes_corporativo) ? field("empresa","Nombre de tu empresa u organización","text",0,'maxlength="120" autocomplete="organization"') : ""; };
       document.querySelectorAll("input[name=interes_corporativo]").forEach(x => x.addEventListener("change", () => { S.interes_corporativo = x.value; r(); })); r(); } },
   { scene:"site", where:["Paso 4", "Tus horarios"], html:() => `
-    <h2>¿Cuándo puedes?</h2>
-    <p class="mu">Los talleres presenciales son en Arequipa; si estás en otra ciudad, puedes tomarlos en virtual. Cada taller dura 4 horas, con 15 minutos de descanso al medio. Hora de Perú.</p>
-    <label class="q">Modalidad <span class="req">*</span></label>${chips("modalidad",["Presencial en Arequipa","Virtual en vivo","Cualquiera"])}
-    <label class="q">Días <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
-    <label class="q">Turno <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
+    <h2>Encuentra tu momento para aprender</h2>
+    <p class="mu">Queremos que puedas aprender sin dejar de lado tus responsabilidades. Los talleres presenciales se realizarán en Arequipa y también podrás participar en vivo de manera virtual. Cada taller dura 4 horas, con 15 minutos de descanso intermedio. Los horarios están expresados en hora de Perú.</p>
+    <label class="q">¿Cómo prefieres participar? <span class="req">*</span></label>${chips("modalidad",["Presencial en Arequipa","Virtual en vivo","Cualquiera"])}
+    <label class="q">¿Qué días tienes disponibles? <span class="req">*</span></label>${chips("dias",["Lunes a viernes","Sábados","Domingos"],1)}
+    <label class="q">¿En qué turnos podrías asistir? <span class="req">*</span></label>${chips("turnos",[["Mañana","8:30–12:45"],["Tarde","14:00–18:15"],["Noche","18:30–22:45"]],1)}`,
     check(){ if (!S.modalidad) return "Elige una modalidad."; if (!(S.dias||[]).length) return "Marca al menos un día."; if (!(S.turnos||[]).length) return "Marca al menos un turno."; } },
   ...CATS.map((c, i) => ({ scene:i, where:[`Categoría ${i+1} de ${CATS.length}`, c.cat], html:() => `
     <div class="k">Categoría ${i+1} de ${CATS.length}</div>
     <h2>${esc(c.cat)}</h2>
-    <p class="mu">${esc(DESC[i])} Vota por todo lo que te interese, o sigue si no es lo tuyo.</p>
-    <span class="cnt" id="cc">${picked().length} elegidos en total</span>
+    <p class="mu">${esc(DESC[i])}</p>
+    <p class="mu">Selecciona los talleres que te gustaría llevar. Puedes marcar varios o continuar sin elegir ninguno en esta categoría.</p>
+    <span class="cnt" id="cc">${picked().length} talleres elegidos</span>
     <div class="tl">${c.items.map(t => `<label class="chip"><input type="checkbox" name="cat${i}" value="${esc(t)}"${(S["cat"+i]||[]).includes(t)?" checked":""}>${esc(t)}</label>`).join("")}</div>`,
-    mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " elegidos en total"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
-    nextLabel: () => (S["cat"+i]||[]).length ? "Siguiente" : "No me interesa, siguiente" })),
+    mount(){ document.querySelectorAll(`input[name=cat${i}]`).forEach(x => x.addEventListener("change", () => { read(); $("cc").textContent = picked().length + " talleres elegidos"; S.top3 = (S.top3||[]).filter(t => picked().includes(t)); })); },
+    nextLabel: () => (S["cat"+i]||[]).length ? "Siguiente" : "Saltar categoría" })),
   { scene:"site", where:["Paso 5", "Tu top 3"], skip:() => picked().length <= 1, html:() => `
-    <h2>¿Cuáles son tus 3 favoritos?</h2>
-    <p class="mu">Elegiste ${picked().length} talleres. Toca en orden los 3 que más quieres.</p>
+    <h2>Si solo pudieras elegir tres… ¿cuáles serían?</h2>
+    <p class="mu">Ya elegiste ${picked().length} talleres. Ahora marca tus favoritos en orden de prioridad (hasta tres). Tu elección nos ayudará a definir el programa.</p>
     <div class="rank tl">${picked().map(t => { const k = (S.top3||[]).indexOf(t); return `<label class="chip"><input type="checkbox" name="rk" value="${esc(t)}"${k>=0?" checked":""}>${esc(t)}<b>${k>=0?k+1:""}</b></label>`; }).join("")}</div>`,
     mount(){ document.querySelectorAll("input[name=rk]").forEach(x => x.addEventListener("change", () => {
       let t = S.top3 || []; t = x.checked ? [...t, x.value] : t.filter(v => v !== x.value);
@@ -192,15 +193,15 @@ const STEPS = [
       S.top3 = t; document.querySelectorAll("input[name=rk]").forEach(y => { const k = t.indexOf(y.value); y.checked = k >= 0; y.parentElement.querySelector("b").textContent = k >= 0 ? k+1 : ""; }); })); },
     read(){} },
   { scene:"tower", where:["Paso 6", "Propón tu taller"], html:() => `
-    <h2>¿Qué taller falta?</h2>
-    <p class="mu">Si hay un tema que quieres aprender, o que sabes enseñar, cuéntanos. Las mejores ideas entran a la programación.</p>
-    ${field("propuesta_titulo","Nombre del taller","text",0,'maxlength="150" placeholder="Ej.: Control de obra con Power BI e IA"')}
-    <label class="q" for="propuesta_detalle">¿Qué te gustaría aprender en él?</label><textarea id="propuesta_detalle" maxlength="800">${esc(S.propuesta_detalle||"")}</textarea>
-    <label class="q">¿Te gustaría dictarlo tú?</label>${chips("propuesta_dicta",["Sí, puedo dictarlo","Solo quiero tomarlo"])}
-    <label class="q">¿Cómo te enteraste del sorteo?</label>${chips("como_se_entero",["Facebook","Instagram","LinkedIn","TikTok","YouTube","WhatsApp","Recomendación","Ya soy alumno/a"])}` },
+    <h2>¿Qué más te gustaría aprender?</h2>
+    <p class="mu">Quizás hay una herramienta, un proceso o un problema de obra que todavía no hemos incluido. Cuéntanos tu idea. También queremos conocer a profesionales dispuestos a compartir lo que saben.</p>
+    ${field("propuesta_titulo","Nombre del taller que propones","text",0,'maxlength="150" placeholder="Ej.: Control de obra con Power BI e IA"')}
+    <label class="q" for="propuesta_detalle">¿Qué problema o tema te gustaría abordar?</label><textarea id="propuesta_detalle" maxlength="800">${esc(S.propuesta_detalle||"")}</textarea>
+    <label class="q">¿Te animarías a dictar este taller?</label>${chips("propuesta_dicta",["Sí, puedo dictarlo","Solo quiero tomarlo"])}
+    <label class="q">¿Por dónde conociste el sorteo?</label>${chips("como_se_entero",["Facebook","Instagram","LinkedIn","TikTok","YouTube","WhatsApp","Recomendación","Ya soy alumno/a"])}` },
   { scene:"tower", where:["Último paso", "Participa"], html:() => `
-    <h2>¡Ya casi!</h2>
-    <p class="mu">${picked().length ? `Elegiste ${picked().length} taller${picked().length>1?"es":""}.` : "No elegiste talleres, pero tu propuesta también cuenta."} Revisa las bases y envía tu participación.</p>
+    <h2>Tu verano empieza aquí</h2>
+    <p class="mu">${picked().length ? `Elegiste ${picked().length} taller${picked().length>1?"es":""}. Tu opinión nos ayuda a construir una programación que responda a las necesidades de nuestra comunidad.` : "Tu propuesta también nos ayuda a construir el programa."} Revisa las bases y registra tu participación.</p>
     <details class="bases"><summary>Ver bases del sorteo</summary><ol>
       <li>Se sortean 100 accesos a los talleres del Verano BIM + IA 2027 de la Escuela de Construcción Digital.</li>
       <li>El sorteo es el 23 de diciembre. Ese mismo día se presentan los talleres oficiales; los ganadores se publican en las redes de la comunidad ECD y se les avisa por correo o WhatsApp.</li>
@@ -213,16 +214,16 @@ const STEPS = [
     <label class="cons"><input type="checkbox" id="acepta_novedades"${S.acepta_novedades?" checked":""}><span>Quiero recibir otras novedades, cursos y ofertas de la comunidad ECD.</span></label>`,
     check(){ if (!picked().length && !S.propuesta_titulo) return "Elige al menos un taller o propón uno.";
       if (!S.acepta_bases) return "Para participar debes aceptar las bases."; if (!S.acepta_datos) return "Necesitamos tu autorización para usar tus datos."; },
-    next:"Enviar mi participación", submit:true },
+    next:"Registrar mi participación", submit:true },
   { scene:"done", where:["", "¡Gracias!"], html:() => `
     <div class="k">Participación registrada</div>
-    <h1>¡Ya estás en el sorteo!</h1>
-    <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. El 23 de diciembre presentamos los talleres más votados y hacemos el sorteo. Si ganas, te avisamos por correo o WhatsApp.</p>
-    <a class="pri wa" href="https://chat.whatsapp.com/JwvHO5y1zOrHKoNvSi3btr" target="_blank" rel="noopener">Únete al canal de WhatsApp</a>
-    <p class="mu" style="text-align:center">Únete al canal para enterarte más del Verano BIM + IA 2027.</p>
-    <a class="pri" href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener">Visita escuelaconstrucciondigital.com</a>
+    <h1>¡Ya eres parte del sorteo!</h1>
+    <p>Gracias por ayudarnos a construir el Verano BIM + IA 2027. El 23 de diciembre conocerás los talleres más votados y realizaremos el sorteo. Si ganas, nos pondremos en contacto contigo por correo o WhatsApp.</p>
+    <a class="pri wa" href="https://chat.whatsapp.com/JwvHO5y1zOrHKoNvSi3btr" target="_blank" rel="noopener">Únete a nuestra comunidad en WhatsApp</a>
+    <p class="mu" style="text-align:center">Mantente al día con las novedades del verano y la publicación de los talleres.</p>
+    <a class="pri" href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener">Conoce más sobre ECD</a>
     ${LIVE ? "" : '<div class="demo">Vista previa: en esta página no se envían datos. En verano.comunidadecd.com la participación se guarda de verdad.</div>'}
-    <p class="mu">Comparte el sorteo con tu equipo: verano.comunidadecd.com</p>`, final:true }
+    <p class="mu">¿Conoces a alguien que también quiera aprender BIM e IA? Comparte verano.comunidadecd.com con tu equipo.</p>`, final:true }
 ];
 
 // Lee los campos visibles al estado

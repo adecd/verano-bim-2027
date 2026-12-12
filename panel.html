@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Dashboard · Verano BIM + IA 2027</title>
+<title>Panel · Verano BIM + IA 2027</title>
 <link rel="icon" href="ecd-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -85,15 +85,15 @@ td.w{min-width:220px}
 <header><div class="w">
   <a href="https://www.escuelaconstrucciondigital.com" target="_blank" rel="noopener"><img src="ecd-logo.png" alt="Escuela de Construcción Digital"></a>
   <img class="vl" src="verano-logo.png" alt="Verano BIM + IA 2027">
-  <div class="ttl">Dashboard de inscripciones<small>Investigación de mercado · Sorteo del 23 de diciembre</small></div>
+  <div class="ttl">Panel de inscripciones<small>Preferencias de formación · Sorteo del 23 de diciembre</small></div>
   <div class="hb" id="hdr" hidden><span id="upd"></span><button class="ghost" id="reload">Actualizar</button><button class="ghost" id="logout">Salir</button></div>
 </div></header>
 
 <main>
 <form id="login">
-  <h2>Acceso privado</h2>
+  <h2>Acceso al equipo ECD</h2>
   <input id="clave" type="password" placeholder="Clave del panel" autocomplete="current-password" required>
-  <div style="margin-top:12px"><button class="pri" type="submit" style="width:100%">Entrar</button></div>
+  <div style="margin-top:12px"><button class="pri" type="submit" style="width:100%">Ingresar al panel</button></div>
   <div class="err" id="lerr"></div>
 </form>
 
@@ -118,21 +118,21 @@ td.w{min-width:220px}
     <div class="kpi"><div class="v" id="k_prop">0</div><div class="l">Talleres propuestos</div></div>
   </div>
 
-  <h2 class="sec-t">Demanda de talleres <small>qué quiere aprender la gente</small></h2>
+  <h2 class="sec-t">Preferencias de formación <small>Qué quiere aprender nuestra comunidad</small></h2>
   <div class="g">
-    <div class="c s5"><h3>Categorías</h3><p class="s">Personas que votaron al menos un taller de la categoría</p><div id="c_cat"></div></div>
-    <div class="c s7"><h3>Ranking de talleres</h3><p class="s">Votos por taller, color según categoría</p><div id="c_serv" class="scroll-y"></div></div>
-    <div class="c s6"><h3>Top 3 favoritos</h3><p class="s">Puntaje ponderado: 1.º = 3, 2.º = 2, 3.º = 1</p><div id="c_top"></div></div>
-    <div class="c s6"><h3>Talleres propuestos por el público</h3><p class="s">Ideas nuevas y posibles instructores</p><div id="c_prop" class="scroll-y" style="max-height:380px"></div></div>
+    <div class="c s5"><h3>Interés por categoría</h3><p class="s">Personas que votaron al menos un taller de la categoría</p><div id="c_cat"></div></div>
+    <div class="c s7"><h3>Talleres más votados</h3><p class="s">Votos por taller, color según categoría</p><div id="c_serv" class="scroll-y"></div></div>
+    <div class="c s6"><h3>Prioridades de aprendizaje</h3><p class="s">Puntaje ponderado: 1.º = 3, 2.º = 2, 3.º = 1</p><div id="c_top"></div></div>
+    <div class="c s6"><h3>Nuevas propuestas de talleres</h3><p class="s">Temas sugeridos y posibles instructores</p><div id="c_prop" class="scroll-y" style="max-height:380px"></div></div>
   </div>
 
-  <h2 class="sec-t">Horarios y modalidad <small>cómo programar los talleres</small></h2>
+  <h2 class="sec-t">Disponibilidad <small>Cuándo y cómo prefieren aprender</small></h2>
   <div class="g">
     <div class="c s4"><h3>Modalidad</h3><p class="s">Preferencia de cada persona</p><div id="c_mod"></div></div>
     <div class="c s8"><h3>Mapa de disponibilidad</h3><p class="s">Personas disponibles en cada combinación de días y turno</p><div id="c_heat"></div></div>
   </div>
 
-  <h2 class="sec-t">Audiencia <small>quiénes son</small></h2>
+  <h2 class="sec-t">Perfil de los participantes <small>A quién estamos llegando</small></h2>
   <div class="g">
     <div class="c s6"><h3>Rango de edad</h3><div id="c_edad"></div></div>
     <div class="c s6"><h3>Experiencia</h3><div id="c_exp"></div></div>
@@ -141,24 +141,24 @@ td.w{min-width:220px}
     <div class="c s4"><h3>Nivel BIM</h3><div id="c_nivel"></div></div>
   </div>
 
-  <h2 class="sec-t">Mercado <small>herramientas, inversión y empresas</small></h2>
+  <h2 class="sec-t">Oportunidades de formación <small>Herramientas, inversión y empresas</small></h2>
   <div class="g">
     <div class="c s4"><h3>Inversión por taller de 4 horas</h3><div id="c_pres"></div></div>
     <div class="c s4"><h3>Quién paga su capacitación</h3><div id="c_paga"></div></div>
     <div class="c s4"><h3>Uso de IA en el trabajo</h3><div id="c_ia"></div></div>
-    <div class="c s6"><h3>Programas que usan</h3><div id="c_soft"></div></div>
+    <div class="c s6"><h3>Herramientas digitales utilizadas</h3><div id="c_soft"></div></div>
     <div class="c s6"><h3>Capacitación corporativa</h3><p class="s">Interés en capacitar a su equipo y empresas mencionadas</p><div id="c_corp"></div><div id="c_emp" style="margin-top:10px"></div></div>
   </div>
 
-  <h2 class="sec-t">Alcance <small>dónde están y cómo llegaron</small></h2>
+  <h2 class="sec-t">Alcance de la campaña <small>Desde dónde participan y cómo nos conocieron</small></h2>
   <div class="g">
     <div class="c s12 trend"><h3>Inscripciones por día</h3><p class="s">Hora de Lima</p><div id="c_dia"></div></div>
     <div class="c s4"><h3>País</h3><div id="c_pais"></div></div>
     <div class="c s4"><h3>Región o departamento</h3><div id="c_region" class="scroll-y" style="max-height:300px"></div></div>
-    <div class="c s4"><h3>Cómo se enteraron</h3><div id="c_fuente"></div></div>
+    <div class="c s4"><h3>Canales de captación</h3><div id="c_fuente"></div></div>
   </div>
 
-  <h2 class="sec-t">Inscritos <small id="cnt"></small></h2>
+  <h2 class="sec-t">Registro de participantes <small id="cnt"></small></h2>
   <div class="c">
     <div class="tools">
       <input type="search" id="q" placeholder="Buscar por nombre, correo, ciudad, taller…">
@@ -193,7 +193,7 @@ const pct = (n, t) => t ? Math.round(n / t * 100) + "%" : "0%";
 
 async function load(clave){
   const r = await fetch(RPC, {method:"POST", headers:{apikey:SUPABASE_KEY,"Content-Type":"application/json"}, body:JSON.stringify({clave})});
-  if (!r.ok) { const t = await r.text(); throw new Error(t.includes("clave incorrecta") ? "Clave incorrecta." : "No se pudo cargar los datos."); }
+  if (!r.ok) { const t = await r.text(); throw new Error(t.includes("clave incorrecta") ? "Clave incorrecta." : "No pudimos cargar los datos. Intenta actualizar el panel."); }
   return r.json();
 }
 async function enter(clave){
@@ -228,19 +228,19 @@ function count(values, order){
   return order ? e.sort((a,b) => order.indexOf(a[0]) - order.indexOf(b[0])) : e.sort((a,b) => b[1] - a[1]);
 }
 function bars(id, entries, total, colorOf){
-  if (!entries.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  if (!entries.length) { $(id).innerHTML = '<div class="empty">Aún no hay respuestas para mostrar</div>'; return; }
   const max = Math.max(...entries.map(e => e[1]));
   $(id).innerHTML = entries.map(([k, n]) => `<div class="bar" title="${esc(k)}: ${n}"><span class="n">${esc(k)}</span><span class="t"><span class="f" style="width:${(n/max*100).toFixed(1)}%;background:${colorOf ? colorOf(k) : "var(--acc)"}"></span></span><span class="v">${n}${total ? " · " + pct(n, total) : ""}</span></div>`).join("");
 }
 function donut(id, entries){
-  if (!entries.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  if (!entries.length) { $(id).innerHTML = '<div class="empty">Aún no hay respuestas para mostrar</div>'; return; }
   const T = entries.reduce((a, e) => a + e[1], 0), R = 52, C = 2 * Math.PI * R; let off = 0;
   const arcs = entries.map(([k, n], i) => { const L = n / T * C, s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${PAL[i % PAL.length]}" stroke-width="22" stroke-dasharray="${L} ${C - L}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"><title>${esc(k)}: ${n}</title></circle>`; off += L; return s; }).join("");
   $(id).innerHTML = `<div class="donut"><svg width="140" height="140" viewBox="0 0 140 140" role="img">${arcs}<text x="70" y="68" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="24" fill="#0d1b2a">${T}</text><text x="70" y="86" text-anchor="middle" font-size="11" fill="#5f6b7a">respuestas</text></svg>
     <div class="leg">${entries.map(([k, n], i) => `<div><i style="background:${PAL[i % PAL.length]}"></i>${esc(k)}<b>${n} · ${pct(n, T)}</b></div>`).join("")}</div></div>`;
 }
 function vbars(id, entries){
-  if (!entries.some(e => e[1])) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  if (!entries.some(e => e[1])) { $(id).innerHTML = '<div class="empty">Aún no hay respuestas para mostrar</div>'; return; }
   const max = Math.max(...entries.map(e => e[1]));
   $(id).innerHTML = `<div class="vbars">${entries.map(([k, n]) => `<div><b>${n}</b><span class="col" style="height:${(n/max*100).toFixed(1)}%"></span>${esc(k)}</div>`).join("")}</div>`;
 }
@@ -254,7 +254,7 @@ function heat(id){
 function trend(id){
   const m = new Map(); D.forEach(r => { const k = dayKey(r.creado_en); m.set(k, (m.get(k)||0) + 1); });
   const keys = [...m.keys()].sort();
-  if (!keys.length) { $(id).innerHTML = '<div class="empty">Sin datos todavía</div>'; return; }
+  if (!keys.length) { $(id).innerHTML = '<div class="empty">Aún no hay respuestas para mostrar</div>'; return; }
   const days = []; for (let d = new Date(keys[0] + "T12:00:00"); dayKey(d) <= keys[keys.length-1] && days.length < 400; d.setDate(d.getDate() + 1)) days.push(dayKey(d));
   const vals = days.map(k => m.get(k) || 0), W = $(id).clientWidth || 800, H = 160, P = 28, max = Math.max(1, ...vals);
   const x = i => days.length === 1 ? W / 2 : P + i * (W - 2 * P) / (days.length - 1), y = v => H - 24 - v / max * (H - 44);
